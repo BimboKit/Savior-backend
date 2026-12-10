@@ -1,0 +1,50 @@
+<?php /* Popup "Checkout": pembuka sheet (judul + tombol X, tema jastip) */ ?>
+<?php sheet_buka('Checkout', null, 'jastip'); ?>
+    <?php /* Form pesanan jastip: dikirim lewat POST ke dashboard.php */ ?>
+    <form class="stack" method="POST" action="dashboard.php">
+    <?= csrf_field() ?>
+        <?php /* Data tersembunyi: jenis aksi dan nomor menu ($id) yang dipesan */ ?>
+        <input type="hidden" name="aksi" value="jastip">
+        <input type="hidden" name="item" value="<?= $id ?>">
+
+        <?php /* blok_nama(): kolom nama pemesan, terisi dari variabel $nama */ ?>
+        <?php blok_nama($nama); ?>
+        <?php /* Lokasi dekat kampus: cukup catatan untuk pekerja */ ?>
+        <?php blok_catatan('Catatan untuk pekerja (mis. level pedas, titik antar)'); ?>
+
+        <?php /* Pengatur jumlah (.stepper): harga menu dibaca JS untuk menghitung subtotal pesanan */ ?>
+        <div
+            class="stepper"
+            data-qty
+            data-harga="<?= $m['harga'] ?>">
+            <span>Jumlah Pesanan</span>
+            <?php /* Isian jumlah (1-20): ubah dengan anak panah naik/turun di kolom ini atau ketik langsung */ ?>
+            <div>
+                <input
+                    type="number"
+                    name="jumlah"
+                    value="1"
+                    min="1"
+                    max="20"
+                    aria-label="Jumlah">
+            </div>
+        </div>
+
+       
+        <div class="box">
+            <h3>Rincian Pesanan</h3>
+            <?php /* Baris menu (.pay-row): foto, nama, deskripsi, dan subtotal menu */ ?>
+            <div class="pay-row">
+                <img src="<?= e($m['foto']) ?>" alt="">
+                <div>
+                    <b><?= e($m['nama']) ?></b><small><?= e($m['deskripsi']) ?></small>
+                </div>
+            </div>
+            <?php /* Ongkir & total akhir tidak ditetapkan sistem: disepakati di chat pesanan */ ?>
+            <p class="hint">Harga menu mengikuti harga dari penjual. Ongkos kirim dan total akhir kamu sepakati langsung dengan pekerja lewat <b>chat pesanan</b> setelah pesanan diterima.</p>
+        </div>
+        <?php /* Tombol kirim pesanan */ ?>
+        <button class="btn btn-primary" type="submit">Pesan Sekarang</button>
+    </form>
+<?php /* Penutup sheet */ ?>
+<?php sheet_tutup();

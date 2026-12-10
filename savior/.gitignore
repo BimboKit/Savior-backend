@@ -1,0 +1,33 @@
+# Konfigurasi sensitif (jangan commit)
+php/shared/config.local.php
+
+# Environment files
+.env
+.env.local
+
+# Log files & local sessions
+*.log
+php/error_log
+php/*/error_log
+php/.sessions/
+
+# IDE / Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Database backups
+*.sql
+!php/database_v3_final.sql
+!php/migrasi_*.sql
+
+# Test files (akan dihapus)
+php/shared/test_*.php
+php/buat_admin.php
+php/shared/data_dummy.php

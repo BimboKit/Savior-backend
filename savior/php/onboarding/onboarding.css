@@ -1,0 +1,95 @@
+/* ONBOARDING — kubah biru besar di atas latar putih (tanpa batik, tanpa deskripsi) */
+.onboard {
+    background: var(--blue-soft);
+    overflow: hidden;
+    justify-content: flex-end;
+}
+
+.onboard-top {
+    flex: 1;
+    display: grid;
+    place-items: center;
+    padding: 48px 24px 0;
+    min-height: 220px;
+}
+
+/* kubah: bagian atas sebuah LINGKARAN sempurna (width = height, border-radius 50%).
+   Lingkarannya digambar oleh ::before; sisanya terpotong oleh tepi layar. */
+.onboard-dome {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    padding: 96px 24px 72px;
+    color: var(--white);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: fadeUp .8s var(--ease) both;
+}
+
+.onboard-dome::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    left: 50%;
+    width: 200vw;
+    aspect-ratio: 1 / 1;          /* tinggi = lebar -> bulat sempurna */
+    border-radius: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(180deg, var(--blue) 0%, var(--blue-light) 45%);
+}
+
+.onboard-dome .btn-row {
+    width: 100%;
+    max-width: 320px;
+}
+
+.onboard-logo {
+    width: 84px;
+    animation: logoIn .8s var(--ease) both;
+}
+
+.dots {
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+    margin-bottom: 24px;
+}
+
+.dots i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--white);
+    animation: ping2 1.4s ease-in-out infinite;
+}
+
+.dots i:nth-child(2) { animation-delay: .2s; }
+.dots i:nth-child(3) { animation-delay: .4s; }
+
+.onboard-foot {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 14px;
+    z-index: 2;
+    text-align: center;
+    font-size: 11.5px;
+    color: rgba(255, 255, 255, .9);
+}
+
+/* tombol berbentuk pil, lebar sama di semua layar */
+.onboard-dome .btn { border-radius: 999px; min-height: 52px; }
+
+/* DESKTOP (>= 960px): kubah lebih tinggi; tetap lingkaran sempurna */
+@media (min-width: 960px) {
+    .onboard-top { min-height: 36vh; }
+
+    .onboard-dome { padding: 130px 24px 96px; }
+
+    .onboard-dome::before { width: 150vw; }
+
+    .onboard-logo { width: 96px; }
+}

@@ -1,0 +1,54 @@
+<?php /* Popup "Pusat Bantuan": pembuka sheet (judul, tombol kembali ke dashboard) */ ?>
+<?php sheet_buka('Pusat Bantuan'); ?>
+    <?php /* Petunjuk singkat di atas pilihan bantuan (.sub-bantuan) */ ?>
+    <p class="muted small sub-bantuan">Silahkan pilih layanan bantuan kami</p>
+    <?php /* Kartu Instagram (.kartu-ig): tautan IG_URL dibuka di tab baru */ ?>
+    <a
+        class="info-card kartu-ig"
+        href="<?= e(IG_URL) ?>"
+        target="_blank"
+        rel="noopener" >
+        <div class="info-ic"><?= icon('insta', 24) ?></div>
+        <?php /* Teks kartu: nama akun dari konstanta IG_NAMA */ ?>
+        <div class="kartu-ig-teks">
+            <b>Chat <?= e(IG_NAMA) ?></b>
+            <p>Hubungi Contact Center kami melalui Chat <?= e(IG_NAMA) ?>.</p>
+        </div>
+        <?= icon('nav', 18) ?>
+    </a>
+    <?php /* Judul dan keterangan bagian cara kerja (.how-title, .sub-langkah) */ ?>
+    <h3 class="how-title">Bagaimana Student Savior Bekerja?</h3>
+    <p class="muted small sub-langkah">Proses mudah dalam 4 langkah sederhana</p>
+    <?php /* Daftar 4 langkah (ol.how): tiap langkah berisi judul, uraian, dan ikon */ ?>
+    <ol class="how">
+        <?php /* Langkah 1: mengajukan kebutuhan */ ?>
+        <li>
+            <div>
+                <b>Ajukan</b><span>Ceritakan kebutuhanmu melalui website.</span>
+            </div>
+            <i class="how-ic"><?= icon('paper', 24) ?></i>
+        </li>
+        <?php /* Langkah 2: pekerja menerima pesanan */ ?>
+        <li>
+            <div>
+                <b>Kami Mencarikan</b><span>Pekerja yang tersedia menerima pesananmu.</span>
+            </div>
+            <i class="how-ic"><?= icon('usersearch', 24) ?></i>
+        </li>
+        <?php /* Langkah 3: kesepakatan harga dan detail */ ?>
+        <li>
+            <div>
+                <b>Deal</b><span>Sepakati harga dan detail lewat chat pesanan.</span>
+            </div>
+            <i class="how-ic"><?= icon('handshake', 24) ?></i>
+        </li>
+        <?php /* Langkah 4: permintaan selesai */ ?>
+        <li>
+            <div>
+                <b>Selesai</b><span>Permintaanmu diselesaikan.</span>
+            </div>
+            <i class="how-ic"><?= icon('check', 24) ?></i>
+        </li>
+    </ol>
+<?php /* Penutup sheet */ ?>
+<?php sheet_tutup();

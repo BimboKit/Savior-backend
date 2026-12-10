@@ -1,0 +1,21 @@
+/* POPUP RIWAYAT TRANSAKSI */
+@import url('../notifikasi/notifikasi.css');
+
+/* memakai kartu .notif yang sama */
+.riwayat-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+/* form rating inline di bawah kartu riwayat: lebar penuh */
+.riwayat-item > form,
+.riwayat-item > small.sub { flex: 1 0 100%; }
+
+/* kolom kanan riwayat: status + tautan chat */
+.riwayat-side { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; text-align: right; flex-shrink: 0; }
+.riwayat-side .status { font-size: 12px; }
+.riwayat-side .link { font-size: 12px; font-weight: 600; display: inline-block; padding: 4px 2px; }
+.riwayat-side .link.is-disabled { color: #9AA6B2; cursor: not-allowed; pointer-events: none; text-decoration: none; }
+.riwayat-hint { font-size: 11.5px; color: var(--muted); line-height: 1.3; }

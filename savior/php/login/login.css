@@ -1,0 +1,64 @@
+/* LOGIN — gaya khusus halaman masuk (kerangka ada di shared/css/auth.css) */
+/* tautan "Lupa kata sandi?" di bawah kolom sandi */
+.forgot {
+    margin-top: 10px;
+    text-align: right;
+}
+
+/* teks "Bukan staf? Masuk sebagai Pelanggan" */
+.to-register {
+    margin: 20px 0;
+}
+
+.auth-card .btn-row {
+    margin-top: 12px;
+}
+
+.to-register + .btn-row {
+    margin-top: 0;
+}
+
+/* Pilihan "Masuk sebagai": User | Admin — segmen biru (radio tersembunyi, label jadi tombol) */
+.peran {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    padding: 4px;
+    border-radius: 14px;
+    background: var(--blue-soft);
+}
+
+.peran label { cursor: pointer; }
+
+.peran label > span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 12px;
+    border-radius: 11px;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--blue-dark);
+    transition: background .3s var(--ease), color .3s, box-shadow .3s, transform .2s;
+}
+
+.peran label:hover > span { transform: translateY(1px) scale(.98); }
+
+.peran input:checked + span {
+    background: var(--blue);
+    color: var(--white);
+    font-weight: 600;
+    box-shadow: 0 6px 14px rgba(var(--blue-rgb), .35);
+}
+
+.peran input:focus-visible + span { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+/* ikon User/Admin: garis mengikuti warna teks (putih saat dipilih) */
+.peran-ic { flex-shrink: 0; }
+
+.note-sandi {
+    font-size: 10px;
+    color: red;
+    line-height: 1.4;
+}

@@ -1,0 +1,92 @@
+<?php /* PENJAGA: blok script di bawah hanya aktif jika file .html ini dibuka langsung di browser tanpa PHP. Jika PHP berjalan, blok ini dilewati dan tidak dikirim ke browser. */ if (false): ?>
+<script>
+    alert('Halaman ini harus dibuka lewat server PHP (XAMPP / Laragon), bukan langsung dari file.');
+    document.write('<div style="position:fixed;inset:0;z-index:99999;background:#fff;padding:24px;font:16px Arial,sans-serif">Buka lewat server PHP, contoh: <b>http://localhost/student-savior/</b></div>');
+</script>
+<?php endif; ?>
+<?php /* Kerangka <head> bersama (judul, CSS, meta) dari shared/head.php */ ?>
+<?php include __DIR__ . '/../shared/head.php'; ?>
+<body>
+<main class="app auth">
+    <section class="auth-card">
+        <?php auth_kepala('Buat Akun', 'Daftar untuk menikmati semua layanan'); ?>
+        <?php /* alert_db(): peringatan bila koneksi database bermasalah */ ?>
+        <?php alert_db(); ?>
+
+        <?php /* Form daftar: dikirim ke halaman ini sendiri (register.php) lewat POST */ ?>
+        <form class="stack" method="POST" action="" novalidate>
+            <?= csrf_field() ?>
+
+            <?php /* Kolom nama lengkap; isinya diisi ulang dari $nama bila form gagal */ ?>
+            <div class="field reveal" style="--d:2">
+                <label for="nama">Nama Lengkap</label>
+                <input
+                    class="input"
+                    type="text"
+                    id="nama"
+                    name="nama"
+                    value="<?= e($nama) ?>"
+                    placeholder="Masukkan nama lengkap"
+                    autocomplete="name"
+                    required>
+            </div>
+
+            <?php /* Kolom kata sandi + tombol mata (tampil/sembunyi, logikanya di shared/js/app.js) */ ?>
+            <div class="field reveal" style="--d:3">
+                <label for="password">Kata Sandi</label>
+                <div class="input-wrap">
+                    <input
+                        class="input has-icon-r"
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Min. 10 karakter: huruf, angka, simbol"
+                        autocomplete="new-password"
+                        required>
+                    <?php /* Tombol mata: ikon "on"/"off" bergantian lewat JavaScript */ ?>
+                    <?= tombol_mata() ?>
+                </div>
+            </div>
+
+            <?php /* Kolom email kampus; kelas "invalid" (garis merah) muncul bila $error terisi */ ?>
+            <div class="field reveal <?= $error ? 'invalid' : '' ?>" style="--d:4">
+                <label for="email">Email ID</label>
+                <input
+                    class="input"
+                    type="email"
+                    id="email"
+                    name="email"
+                    value="<?= e($email) ?>"
+                    placeholder="nama.fakultas@<?= e(DOMAIN_EMAIL_USER) ?>"
+                    autocomplete="email"
+                    required>
+                <?php /* Bila ada galat tampilkan pesan galat, bila tidak tampilkan petunjuk email */ ?>
+                <?php if ($error): ?>
+                    <p class="msg err"><?= icon('alert', 15) ?><span><?= e($error) ?></span></p>
+                <?php else: ?>
+                    <p class="msg info"><?= icon('mail', 15) ?><span>Pastikan email yang kamu gunakan
+                        adalah email kampus aktif, karena kode verifikasi akan dikirim ke email
+                        tersebut.</span></p>
+                <?php endif; ?>
+            </div>
+
+            <?php /* Tombol kirim form pendaftaran */ ?>
+            <button
+                class="btn btn-primary reveal submit"
+                style="--d:5"
+                type="submit">Buat Akun</button>
+        </form>
+
+        <?php /* Tautan ke halaman login bagi yang sudah punya akun */ ?>
+        <p
+            class="center small reveal to-login"
+            style="--d:6">Sudah punya akun? <a
+                class="link"
+                href="../login/login.php">Masuk</a></p>
+    </section>
+    <p class="foot">&copy; 2026 Student Savior</p>
+</main>
+<?php /* JavaScript bersama: animasi, tombol mata, dsb. */ ?>
+<script src="../shared/js/app.js?v=5"></script>
+</body>
+</html>

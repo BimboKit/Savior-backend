@@ -1,0 +1,108 @@
+<?php /* Kerangka <head> bersama (judul, CSS, meta) dari shared/head.php */ ?>
+<?php include __DIR__ . '/../shared/head.php'; ?>
+<body>
+<main class="app auth">
+    <section class="auth-card">
+        <?php auth_kepala('Masuk', $akses === 'staf' ? 'Masuk sebagai Pekerja atau Admin' : 'Masuk sebagai Pelanggan'); ?>
+        <?php /* alert_db(): peringatan bila koneksi database bermasalah */ ?>
+        <?php alert_db(); ?>
+
+        <?php /* Pesan sukses (mis. setelah kata sandi berhasil diganti), muncul bila $sukses terisi */ ?>
+        <?php if ($sukses): ?>
+        <div class="alert ok"><?= icon('check', 18) ?><?= e($sukses) ?></div>
+        <?php endif; ?>
+
+        <?php /* Form masuk: dikirim ke halaman ini sendiri (login.php) lewat POST */ ?>
+        <form class="stack" method="POST" action="" novalidate>
+            <?= csrf_field() ?>
+
+            <?php /* Jalur masuk (pelanggan / staf) ikut terkirim agar halaman yang sama dirender ulang bila gagal */ ?>
+            <input type="hidden" name="sebagai" value="<?= e($akses) ?>">
+
+            <?php /* Mode staf: pilihan Pekerja | Admin (gaya .peran di login.css). Mode pelanggan: tanpa pilihan. */ ?>
+            <?php if ($akses === 'staf'): ?>
+            <div class="peran reveal" style="--d:2" role="radiogroup" aria-label="Masuk sebagai">
+                <label>
+                    <input class="sr" type="radio" name="peran" value="pekerja" <?= $peran === 'pekerja' ? 'checked' : '' ?>>
+                    <span><svg class="peran-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>Pekerja</span>
+                </label>
+                <label>
+                    <input class="sr" type="radio" name="peran" value="admin" <?= $peran === 'admin' ? 'checked' : '' ?>>
+                    <span><svg class="peran-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.2 7.7-8 9-4.8-1.3-8-4.5-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg>Admin</span>
+                </label>
+            </div>
+            <?php endif; ?>
+            <?php /* Kolom email; kelas "invalid" (garis merah) muncul bila login gagal */ ?>
+            <div class="field reveal <?= $error ? 'invalid' : '' ?>" style="--d:3">
+                <label for="email">Email ID</label>
+                <input
+                    class="input"
+                    type="email"
+                    id="email"
+                    name="email"
+                    value="<?= e($email) ?>"
+                    placeholder="Masukkan email"
+                    autocomplete="email"
+                    required>
+            </div>
+
+            <?php /* Kolom kata sandi + tombol mata (tampil/sembunyi, logikanya di shared/js/app.js) */ ?>
+            <div class="field reveal <?= $error ? 'invalid' : '' ?>" style="--d:4">
+                <label for="password">Kata Sandi</label>
+                <div class="input-wrap">
+                    <input
+                        class="input has-icon-r"
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Masukkan kata sandi"
+                        autocomplete="current-password"
+                        required>
+                    <?php /* Tombol mata: ikon "on"/"off" bergantian lewat JavaScript */ ?>
+                    <?= tombol_mata() ?>
+                </div>
+
+                <?php /* Pesan galat (email/sandi salah) tepat di bawah kolom sandi */ ?>
+                <?php if ($error): ?>
+                <p class="msg err"><?= icon('alert', 15) ?><span><?= e($error) ?></span></p>
+                <?php endif; ?>
+
+                <?php /* Lupa kata sandi: dihapus — reset password hanya bisa dilakukan admin */ ?>
+            </div>
+            
+            <div class="note-sandi"><i>*Kata sandi akun hanya dapat diganti oleh Admin.</i></div>
+
+            <?php /* Tombol kirim form */ ?>
+            <button class="btn btn-primary reveal" style="--d:4" type="submit">Masuk</button>
+        </form>
+
+        <?php /* Akun hanya dibuat oleh admin. Tidak ada pendaftaran mandiri. */ ?>
+        <?php if ($akses === 'staf'): ?>    
+        <p
+            class="center small reveal to-register"
+            style="--d:5">Bukan staf? <a
+                class="link"
+                href="login.php?sebagai=pelanggan">Masuk sebagai Pelanggan</a></p>
+        <?php endif; ?>
+
+
+        <?php /* Tombol bantuan: membuka Instagram (IG_URL) di tab baru */ ?>
+        <div class="btn-row reveal" style="--d:6">
+            <a
+                class="btn btn-outline"
+                href="<?= e(IG_URL) ?>"
+                target="_blank"
+                rel="noopener"><?= icon('phone', 18) ?>Hubungi Kami</a>
+        </div>
+
+
+        <p class="center small reveal back-link" style="--d:6">
+            <a class="link" href="../onboarding/onboarding.php">&larr; Kembali ke Halaman Awal</a>
+        </p>
+    </section>
+    <p class="foot">&copy; 2026 Student Savior</p>
+</main>
+<?php /* JavaScript bersama: animasi, tombol mata, dsb. */ ?>
+<script src="../shared/js/app.js?v=5"></script>
+</body>
+</html>

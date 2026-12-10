@@ -1,0 +1,406 @@
+<?php /* PENJAGA: blok script di bawah hanya aktif jika file .html ini dibuka langsung di browser tanpa PHP. Jika PHP berjalan, blok ini dilewati dan tidak dikirim ke browser. */ if (false): ?>
+<script>
+    alert('Halaman ini harus dibuka lewat server PHP (XAMPP / Laragon), bukan langsung dari file.');
+    document.write('<div style="position:fixed;inset:0;z-index:99999;background:#fff;padding:24px;font:16px Arial,sans-serif">Buka lewat server PHP, contoh: <b>http://localhost/student-savior/</b></div>');
+</script>
+<?php endif; ?>
+<?php /* Kerangka <head> bersama (judul, CSS, meta) dari shared/head.php */ ?>
+<?php include __DIR__ . '/../shared/head.php'; ?>
+<body>
+<div class="app home admin">
+    <?php /* Header admin (biru seperti dashboard user): logo, penanda "Admin", tombol keluar */ ?>
+    <header class="home-head">
+        <a class="brand" href="admin.php" aria-label="Student Savior"><?= logo_horizontal(124) ?></a>
+        <div class="head-actions admin-actions">
+            <span class="admin-badge">Admin</span>
+            <form method="POST" action="../logout.php" class="logout-form"><?= csrf_field() ?><button class="btn btn-ghost-w admin-out" type="submit">Keluar</button></form>
+        </div>
+    </header>
+
+    <main class="home-body">
+        <?php alert_db(); ?>
+
+        <?php /* Kartu sambutan admin (sama gaya dengan dashboard user) */ ?>
+        <section class="banner reveal" style="--d:0">
+            <div class="banner-text">
+                <span class="banner-tag">Selamat datang</span>
+                <h2>Hi, Admin!</h2>
+                <p>Pantau pekerja, pesanan, dan percakapan di sini.</p>
+            </div>
+            <img class="banner-logo" src="../../assets/logo_icon.svg" alt="">
+        </section>
+
+        <?php /* Jumlah pekerja aktif: dihitung dari tabel pekerja (aktif = 1) */ ?>
+        <div class="live-wrap reveal" style="--d:1">
+            <div class="live live-static">
+                <?= icon('users', 22) ?>
+                <b><i class="live-dot" aria-hidden="true"></i>Layanan Sedang Aktif</b>
+                <span><?= $nAktif > 0 ? $nAktif . ' Mahasiswa Tersedia' : 'Belum ada mahasiswa tersedia' ?></span>
+                <span class="ringkas-layanan" aria-label="Pekerja aktif per layanan">
+                    <?php foreach ($ringkasan['per_layanan'] as $r): ?>
+                        <i class="chip c-<?= e($r['kunci']) ?>"><?= e($r['nama']) ?>: <?= (int)$r['jumlah'] ?></i>
+                    <?php endforeach; ?>
+                </span>
+            </div>
+        </div>
+
+        <?php staf_tab($tabs, $tab, 'admin.php'); ?>
+
+        <?php
+            $teksKred = !empty($kredensial)
+                ? "Email: " . $kredensial['email'] . "\nKata Sandi: " . $kredensial['password']
+                : '';
+        ?>
+        <div class="cred-box" id="kredensial-box" <?= empty($kredensial) ? 'hidden' : '' ?>>
+            <div>
+                <b data-cred-label>Info Login <?= e($kredensial['label'] ?? 'Akun') ?>:</b>
+                <span>Email <code data-cred-email><?= e($kredensial['email'] ?? '') ?></code> &middot; Sandi <code data-cred-pass><?= e($kredensial['password'] ?? '') ?></code></span>
+            </div>
+            <button class="mini" type="button" data-salin="<?= e($teksKred) ?>">Salin Email &amp; Sandi</button>
+        </div>
+
+        <?php if ($tab === 'pekerja'): ?>
+        <div class="admin-grid">
+            <?php /* ===== Tambah pekerja (menggantikan 3 fitur utama user) ===== */ ?>
+            <section class="admin-col">
+                <div class="section-head reveal" style="--d:1">
+                    <h2 class="section-title">Tambah Pekerja</h2>
+                    <p>Pekerja yang aktif tampil di dashboard mahasiswa</p>
+                </div>
+
+                <form class="panel stack reveal" style="--d:2" method="POST" action="admin.php" data-ajax="admin" novalidate>
+                    <?= csrf_field() ?>
+                    <input type="hidden" name="aksi" value="tambahpekerja">
+
+                    <?php if ($errTambah): ?>
+                        <p class="msg err" role="alert"><?= icon('alert', 15) ?><span><?= e($errTambah) ?></span></p>
+                    <?php endif; ?>
+
+                    <div class="field">
+                        <label for="pk-nama">Nama Pekerja</label>
+                        <input class="input" id="pk-nama" type="text" name="nama" maxlength="100"
+                               value="<?= e($lama['nama']) ?>" placeholder="Nama lengkap" required>
+                    </div>
+
+                    <?php /* Kategori layanan: boleh lebih dari satu (kotak centang berbentuk pil) */ ?>
+                    <div class="field">
+                        <label>Kategori Layanan <span class="muted">(boleh lebih dari satu)</span></label>
+                        <div class="pick" role="group" aria-label="Kategori layanan">
+                            <?php foreach ($layanan as $kid => $knama): ?>
+                            <label class="pick-item c-<?= e($kid) ?>">
+                                <input class="sr" type="checkbox" name="layanan[]" value="<?= e($kid) ?>"
+                                       <?= in_array($kid, $lama['layanan'], true) ? 'checked' : '' ?>>
+                                <span><?= e($knama) ?></span>
+                            </label>
+                            <?php endforeach; ?>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label>Jenis Kelamin</label>
+                        <div class="pick" role="radiogroup" aria-label="Jenis kelamin">
+                            <?php foreach (['L' => 'Laki-laki', 'P' => 'Perempuan'] as $g => $gNama): ?>
+                            <label class="pick-item">
+                                <input class="sr" type="radio" name="gender" value="<?= e($g) ?>"
+                                       <?= $lama['gender'] === $g ? 'checked' : '' ?>>
+                                <span><?= e($gNama) ?></span>
+                            </label>
+                            <?php endforeach; ?>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label for="pk-email">Email</label>
+                        <input class="input" id="pk-email" type="email" name="email" maxlength="100"
+                               value="<?= e($lama['email']) ?>" placeholder="nama@email.com" autocomplete="off" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="pk-password">Kata Sandi Awal <span class="muted">(kosongkan untuk dibuat acak)</span></label>
+                        <input class="input" id="pk-password" type="text" name="password" minlength="8" maxlength="50"
+                               placeholder="Minimal 8 karakter" autocomplete="new-password">
+                    </div>
+
+                    <button class="btn btn-primary" type="submit">Tambah Pekerja</button>
+                </form>
+            </section>
+
+            <?php /* ===== Daftar pekerja ===== */ ?>
+            <section class="admin-col" data-filter-box>
+                <div class="section-head reveal" style="--d:2">
+                    <h2 class="section-title">Daftar Pekerja</h2>
+                    <p><?= count($pekerja) ?> pekerja &middot; <?= $nAktif ?> aktif</p>
+                </div>
+
+                <?php if ($pekerja): ?>
+                <div class="filter-bar">
+                    <input class="input" type="search" placeholder="Cari nama atau email pekerja..." data-filter-input aria-label="Cari pekerja">
+                    <select class="input" data-filter-status aria-label="Filter status pekerja">
+                        <option value="">Semua Status</option>
+                        <option value="aktif">Aktif</option>
+                        <option value="nonaktif">Nonaktif</option>
+                    </select>
+                </div>
+                <?php endif; ?>
+
+                <?php if (!$pekerja): ?>
+                    <div class="empty reveal" style="--d:3"><?= icon('users', 30) ?><br>Belum ada pekerja. Tambahkan lewat formulir.</div>
+                <?php endif; ?>
+
+                <div class="worker-list">
+                <?php foreach ($pekerja as $i => $w): ?>
+                    <article class="wcard reveal <?= $w['aktif'] ? '' : 'off' ?>" style="--d:<?= min($i, 6) + 3 ?>"
+                             data-cari="<?= e(strtolower($w['nama'] . ' ' . $w['email'])) ?>"
+                             data-status="<?= $w['aktif'] ? 'aktif' : 'nonaktif' ?>">
+                        <div class="wcard-top">
+                            <span class="worker-av" aria-hidden="true"><?= e(mb_strtoupper(mb_substr($w['nama'], 0, 1))) ?></span>
+                            <div class="worker-info">
+                                <b><?= e($w['nama']) ?></b>
+                                <small><?= e($w['jenis_kelamin']) ?></small>
+                                <small class="wmail"><?= e($w['email']) ?></small>
+                            </div>
+                            <span class="wstate <?= $w['aktif'] ? 'on' : '' ?>"><?= $w['aktif'] ? 'Aktif' : 'Nonaktif' ?></span>
+                        </div>
+                        <span class="chips">
+                            <?php foreach ($w['layanan'] as $kid => $knama): ?>
+                                <i class="chip c-<?= e($kid) ?>"><?= e($knama) ?></i>
+                            <?php endforeach; ?>
+                        </span>
+                        <small>
+                            <?php if ($w['rating_jumlah'] > 0): ?>
+                                &#9733; <?= number_format($w['rating_rata'], 1, ',', '.') ?> &middot; <?= (int)$w['rating_jumlah'] ?> penilaian
+                            <?php else: ?>
+                                Belum ada penilaian
+                            <?php endif; ?>
+                        </small>
+                        <div class="wcard-aksi">
+                            <?php /* Aktif/nonaktif: memengaruhi angka "Mahasiswa Tersedia" */ ?>
+                            <form method="POST" action="admin.php" data-ajax="admin">
+                                <?= csrf_field() ?>
+                                <input type="hidden" name="aksi" value="aktif">
+                                <input type="hidden" name="id" value="<?= (int)$w['id'] ?>">
+                                <input type="hidden" name="nilai" value="<?= $w['aktif'] ? '0' : '1' ?>">
+                                <button class="mini" type="submit"><?= $w['aktif'] ? 'Nonaktifkan' : 'Aktifkan' ?></button>
+                            </form>
+                            <button class="mini" type="button" data-salin="<?= e($w['email']) ?>">Salin Email</button>
+                            <form method="POST" action="admin.php" data-ajax="admin"
+                                  data-konfirmasi="Hapus pekerja ini ?"
+                                  data-detail="<?= e($w['nama']) ?> akan dihapus dari daftar pekerja."
+                                  data-ya="Ya, hapus">
+                                <?= csrf_field() ?>
+                                <input type="hidden" name="aksi" value="hapus">
+                                <input type="hidden" name="id" value="<?= (int)$w['id'] ?>">
+                                <button class="mini bad" type="submit">Hapus</button>
+                            </form>
+                        </div>
+
+                        <?php /* Admin hanya bisa mengganti sandi; layanan diatur pekerja sendiri */ ?>
+                        <div style="margin-top:10px;display:flex;flex-direction:column;gap:6px">
+
+                            <details style="font-size:12px;background:#f8fbfe;border:1px solid #dbe8f5;border-radius:10px;padding:6px 10px">
+                                <summary style="cursor:pointer;font-weight:600;color:var(--blue-dark)">Ganti Sandi</summary>
+                                <form method="POST" action="admin.php" style="margin-top:8px;display:flex;flex-direction:column;gap:6px"
+                                      data-ajax="admin"
+                                      data-konfirmasi="Ganti sandi pekerja ini ?"
+                                      data-detail="Sandi baru untuk <?= e($w['email']) ?> akan langsung disimpan. Berikan sandi baru ini ke pekerja secara manual."
+                                      data-ya="Ya, perbarui">
+                                    <?= csrf_field() ?>
+                                    <input type="hidden" name="aksi" value="gantisandi">
+                                    <input type="hidden" name="id" value="<?= (int)$w['id'] ?>">
+                                    <input class="input" type="text" name="password_baru" placeholder="Sandi baru (min 8 karakter)" minlength="8" required style="padding:6px 10px;font-size:12px;border-radius:8px">
+                                    <button class="mini" type="submit" style="align-self:flex-start">Simpan Sandi Baru</button>
+                                </form>
+                            </details>
+                        </div>
+                    </article>
+                <?php endforeach; ?>
+                </div>
+                <p class="filter-empty" data-filter-empty hidden>Tidak ada pekerja yang cocok dengan pencarian.</p>
+            </section>
+        </div>
+
+        <?php endif; ?>
+
+        <?php if ($tab === 'customer'): ?>
+        <div class="admin-grid">
+            <?php /* ===== Tambah customer (langsung aktif tanpa OTP) ===== */ ?>
+            <section class="admin-col">
+                <div class="section-head reveal" style="--d:1">
+                    <h2 class="section-title">Tambah Customer</h2>
+                    <p>Akun langsung aktif tanpa verifikasi OTP</p>
+                </div>
+
+                <form class="panel stack reveal" style="--d:2" method="POST" action="admin.php?tab=customer" data-ajax="admin" novalidate>
+                    <?= csrf_field() ?>
+                    <input type="hidden" name="aksi" value="tambahcustomer">
+
+                    <?php if ($errCustomer): ?>
+                        <p class="msg err" role="alert"><?= icon('alert', 15) ?><span><?= e($errCustomer) ?></span></p>
+                    <?php endif; ?>
+
+                    <div class="field">
+                        <label for="cs-nama">Nama Lengkap</label>
+                        <input class="input" id="cs-nama" type="text" name="nama" maxlength="100"
+                               value="<?= e($lamaCust['nama']) ?>" placeholder="Nama lengkap customer" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="cs-email">Email</label>
+                        <input class="input" id="cs-email" type="email" name="email" maxlength="100"
+                               value="<?= e($lamaCust['email']) ?>" placeholder="nama@email.com" autocomplete="off" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="cs-password">Kata Sandi Awal <span class="muted">(kosongkan untuk dibuat acak)</span></label>
+                        <input class="input" id="cs-password" type="text" name="password" minlength="8" maxlength="50"
+                               placeholder="Minimal 8 karakter" autocomplete="new-password">
+                    </div>
+
+                    <button class="btn btn-primary" type="submit">Tambah Customer</button>
+                </form>
+            </section>
+
+            <?php /* ===== Daftar customer + reset kata sandi ===== */ ?>
+            <section class="admin-col" data-filter-box>
+                <div class="section-head reveal" style="--d:2">
+                    <h2 class="section-title">Daftar Customer</h2>
+                    <p><?= count($customers) ?> akun terdaftar</p>
+                </div>
+
+                <?php if ($customers): ?>
+                <div class="filter-bar">
+                    <input class="input" type="search" placeholder="Cari nama atau email customer..." data-filter-input aria-label="Cari customer">
+                </div>
+                <?php endif; ?>
+
+                <?php if (!$customers): ?>
+                    <div class="empty reveal" style="--d:3"><?= icon('users', 30) ?><br>Belum ada customer. Tambahkan lewat formulir.</div>
+                <?php endif; ?>
+
+                <div class="worker-list">
+                <?php foreach ($customers as $i => $c): ?>
+                    <article class="wcard reveal" style="--d:<?= min($i, 6) + 3 ?>"
+                             data-cari="<?= e(strtolower($c['fullname'] . ' ' . $c['email'])) ?>">
+                        <div class="wcard-top">
+                            <span class="worker-av" aria-hidden="true"><?= e(mb_strtoupper(mb_substr($c['fullname'] ?: $c['email'], 0, 1))) ?></span>
+                            <div class="worker-info">
+                                <b><?= e($c['fullname']) ?></b>
+                                <small class="wmail"><?= e($c['email']) ?></small>
+                            </div>
+                            <span class="wstate <?= (int)$c['is_verified'] === 1 ? 'on' : '' ?>"><?= (int)$c['is_verified'] === 1 ? 'Aktif' : 'Nonaktif' ?></span>
+                        </div>
+
+                        <div class="wcard-aksi">
+                            <button class="mini" type="button" data-salin="<?= e($c['email']) ?>">Salin Email</button>
+                        </div>
+
+                        <div style="margin-top:10px;display:flex;flex-direction:column;gap:6px">
+                            <details style="font-size:12px;background:#f8fbfe;border:1px solid #dbe8f5;border-radius:10px;padding:6px 10px">
+                                <summary style="cursor:pointer;font-weight:600;color:var(--blue-dark)">Reset Kata Sandi</summary>
+                                <form method="POST" action="admin.php?tab=customer" style="margin-top:8px;display:flex;flex-direction:column;gap:6px"
+                                      data-ajax="admin"
+                                      data-konfirmasi="Reset kata sandi customer ini?"
+                                      data-detail="Kata sandi baru untuk <?= e($c['email']) ?> akan langsung aktif. Berikan kata sandi baru ini ke customer secara manual."
+                                      data-ya="Ya, reset">
+                                    <?= csrf_field() ?>
+                                    <input type="hidden" name="aksi" value="gantisandi_customer">
+                                    <input type="hidden" name="email" value="<?= e($c['email']) ?>">
+                                    <input class="input" type="text" name="password_baru" placeholder="Sandi baru (min 8 karakter)" minlength="8" required style="padding:6px 10px;font-size:12px;border-radius:8px">
+                                    <button class="mini" type="submit" style="align-self:flex-start">Simpan Sandi Baru</button>
+                                </form>
+                            </details>
+                        </div>
+                    </article>
+                <?php endforeach; ?>
+                </div>
+                <p class="filter-empty" data-filter-empty hidden>Tidak ada customer yang cocok dengan pencarian.</p>
+            </section>
+        </div>
+        <?php endif; ?>
+
+        <?php /* ===== Pesanan Hari Ini: hanya dipantau (pekerja yang menerima pesanan) ===== */ ?>
+        <?php if ($tab === 'hariini'): ?>
+            <div data-filter-box>
+            <div class="section-head reveal" style="--d:1">
+                <h2 class="section-title">Pesanan Hari Ini</h2>
+                <p><?= count($pesananHariIni) ?> pesanan &middot; hanya untuk dipantau</p>
+            </div>
+            <?php if ($pesananHariIni): ?>
+            <div class="filter-bar">
+                <input class="input" type="search" placeholder="Cari invoice, nama, email, barang..." data-filter-input aria-label="Cari pesanan hari ini">
+                <select class="input" data-filter-status aria-label="Filter status pesanan">
+                    <option value="">Semua Status</option>
+                    <option value="BELUM_SELESAI">Belum Selesai</option>
+                    <option value="COMPLETED">Sudah Selesai</option>
+                    <option value="PENDING">Menunggu Konfirmasi</option>
+                    <option value="ACCEPTED">Diterima</option>
+                    <option value="ON_PROGRESS">Diproses</option>
+                    <option value="CANCELLED">Dibatalkan</option>
+                </select>
+                <select class="input" data-filter-sort aria-label="Urutkan pesanan">
+                    <option value="terbaru">Urut: Terbaru</option>
+                    <option value="terlama">Urut: Terlama</option>
+                    <option value="belum_dulu">Urut: Belum Selesai Dulu</option>
+                    <option value="selesai_dulu">Urut: Sudah Selesai Dulu</option>
+                </select>
+            </div>
+            <?php endif; ?>
+            <?php if (!$pesananHariIni): ?>
+                <div class="empty reveal" style="--d:2"><?= icon('cart', 30) ?><br>Belum ada pesanan hari ini.</div>
+            <?php endif; ?>
+            <div class="orders">
+            <?php foreach ($pesananHariIni as $i => $o) staf_kartu_pesanan($o, $i); ?>
+            </div>
+            <p class="filter-empty" data-filter-empty hidden>Tidak ada pesanan yang cocok dengan filter.</p>
+            </div>
+        <?php endif; ?>
+
+        <?php /* ===== Riwayat: transaksi semua pesanan + pintasan chat pelanggan <-> pekerja ===== */ ?>
+        <?php if ($tab === 'riwayat'): ?>
+            <div data-filter-box>
+            <div class="section-head reveal" style="--d:1">
+                <h2 class="section-title">Riwayat Transaksi</h2>
+                <p><?= count($pesanan) ?> pesanan &middot; <?= $nMenunggu ?> menunggu pekerja</p>
+            </div>
+            <?php if ($pesanan): ?>
+            <div class="filter-bar">
+                <input class="input" type="search" placeholder="Cari invoice, nama, email, barang..." data-filter-input aria-label="Cari riwayat pesanan">
+                <select class="input" data-filter-status aria-label="Filter status riwayat">
+                    <option value="">Semua Status</option>
+                    <option value="BELUM_SELESAI">Belum Selesai</option>
+                    <option value="COMPLETED">Sudah Selesai</option>
+                    <option value="PENDING">Menunggu Konfirmasi</option>
+                    <option value="ACCEPTED">Diterima</option>
+                    <option value="ON_PROGRESS">Diproses</option>
+                    <option value="CANCELLED">Dibatalkan</option>
+                </select>
+                <select class="input" data-filter-sort aria-label="Urutkan riwayat">
+                    <option value="terbaru">Urut: Terbaru</option>
+                    <option value="terlama">Urut: Terlama</option>
+                    <option value="belum_dulu">Urut: Belum Selesai Dulu</option>
+                    <option value="selesai_dulu">Urut: Sudah Selesai Dulu</option>
+                </select>
+            </div>
+            <?php endif; ?>
+            <?php if (!$pesanan): ?>
+                <div class="empty reveal" style="--d:2"><?= icon('cart', 30) ?><br>Belum ada riwayat pesanan.</div>
+            <?php endif; ?>
+            <div class="orders">
+            <?php foreach ($pesanan as $i => $o) staf_kartu_pesanan($o, $i); ?>
+            </div>
+            <p class="filter-empty" data-filter-empty hidden>Tidak ada pesanan yang cocok dengan filter.</p>
+            </div>
+        <?php endif; ?>
+    </main>
+</div>
+
+<?php if ($toast): ?>
+    <div class="toast" role="status"><?= e($toast) ?></div>
+<?php endif; ?>
+
+<script src="../shared/js/app.js?v=5"></script>
+<?php /* Popup chat pesanan (baca saja, latar blur) */ ?>
+<?php if ($p === 'chat' && $chatOrder): include __DIR__ . '/../popup/chat/chatstaf.php'; ?>
+<?php endif; ?>
+</body>
+</html>

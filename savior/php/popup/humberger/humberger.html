@@ -1,0 +1,19 @@
+<?php /* Menu hamburger: murni CSS (checkbox #menu-toggle), tanpa JavaScript */ ?>
+<div class="menu-layer" aria-label="Menu">
+    <?php /* Latar gelap (.scrim): diklik untuk menutup menu */ ?>
+    <label class="scrim" for="menu-toggle"></label>
+    <?php /* Kartu menu (.menu-card) berisi judul, tautan halaman, dan tombol keluar */ ?>
+    <nav class="menu-card">
+        <?php /* Baris atas: tulisan "Menu" dan tombol tutup (ikon silang) */ ?>
+        <div class="menu-top">
+            <span>Menu</span><label
+                for="menu-toggle"
+                aria-label="Tutup menu"><?= icon('close', 20) ?></label>
+        </div>
+        <?php /* Tautan ke popup Notifikasi, Riwayat, Pusat Bantuan, dan User Profil */ ?>
+        <a href="dashboard.php?p=notifikasi"><?= icon('bell', 20) ?>Notifikasi</a>
+        <a href="dashboard.php?p=riwayat"><?= icon('history', 20) ?>Riwayat Transaksi</a>
+        <a href="dashboard.php?p=bantuan"><?= icon('help', 20) ?>Pusat Bantuan</a>
+        <a href="dashboard.php?p=profil"><?= icon('user', 20) ?>User Profil</a>
+    </nav>
+</div>

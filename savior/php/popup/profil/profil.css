@@ -1,0 +1,83 @@
+/* PROFIL — gaya khusus halaman ini */
+.profile-row {
+    padding: 14px 0;
+    border-bottom: 1px solid #EEF3F7;
+}
+
+.profile-row:last-child {
+    border-bottom: 0;
+}
+
+.profile-row small {
+    display: block;
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.profile-row b {
+    font-weight: 500;
+    font-size: 14px;
+    word-break: break-all;
+}
+
+/* tombol Keluar: kanan bawah */
+.profile-out {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 28px;
+}
+
+.profile-out .btn {
+    width: auto;
+    min-height: 42px;
+    padding: 8px 22px;
+    color: var(--danger);
+    border-color: var(--danger);
+}
+
+.profile-out .btn:hover { background: #FFF1F1; }
+
+/* kolom username + tombol pensil di dalamnya */
+.profile-edit label { display: block; margin-bottom: 6px; }
+.profile-edit .input { padding: 11px 46px 11px 14px; font-size: 14px; }
+.profile-edit .input[readonly] { background: var(--blue-soft); border-color: transparent; cursor: default; }
+
+.edit-btn {
+    position: absolute;
+    right: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--blue);
+    cursor: pointer;
+    transition: background .2s, transform .2s;
+}
+
+.edit-btn:hover { background: rgba(var(--blue-rgb), .12); transform: translateY(-50%) scale(.94); }
+.edit-btn[hidden] { display: none; }
+
+.edit-aksi { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+.edit-aksi[hidden] { display: none; }
+.edit-aksi .btn { min-height: 42px; padding: 8px 16px; }
+
+/* blok ganti kata sandi di profil */
+.profile-pass summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--blue-dark, var(--blue));
+    list-style: none;
+}
+.profile-pass summary::-webkit-details-marker { display: none; }
+.profile-pass form { margin-top: 14px; display: flex; flex-direction: column; gap: 10px; }
+.profile-pass .input { padding: 11px 46px 11px 14px; font-size: 14px; }
+.profile-pass .btn { min-height: 42px; margin-top: 4px; }

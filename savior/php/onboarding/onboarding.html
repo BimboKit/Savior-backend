@@ -1,0 +1,30 @@
+=<?php /* PENJAGA: blok script di bawah hanya aktif jika file .html ini dibuka langsung di browser tanpa PHP. Jika PHP berjalan, blok ini dilewati dan tidak dikirim ke browser. */ if (false): ?>
+<script>
+    alert('Halaman ini harus dibuka lewat server PHP (XAMPP / Laragon), bukan langsung dari file.');
+    document.write('<div style="position:fixed;inset:0;z-index:99999;background:#fff;padding:24px;font:16px Arial,sans-serif">Buka lewat server PHP, contoh: <b>http://localhost/student-savior/</b></div>');
+</script>
+<?php endif; ?>
+<?php /* Kerangka <head> bersama (judul, CSS, meta) dari shared/head.php */ ?>
+<?php /* Kerangka <head> bersama (judul, CSS, meta) dari shared/head.php */ ?>
+<?php include __DIR__ . '/../shared/head.php'; ?>
+<body>
+<main class="app onboard">
+    <?php /* Bagian atas: logo di latar terang; kubah biru menjulang dari bawah */ ?>
+    <div class="onboard-top">
+        <img class="onboard-logo" src="../../assets/logo_icon_biru.svg" alt="Student Savior">
+        
+    </div>
+
+    <?php /* Kubah biru bulat: titik penanda dan tombol masuk */ ?>
+    <section class="onboard-dome">
+        <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="btn-row reveal" style="--d:2">
+            <?php /* Dua pintu masuk: pelanggan (daftar akun ada di halaman login) dan staf (pekerja / admin) */ ?>
+            <a class="btn btn-white" href="../login/login.php?sebagai=pelanggan">Masuk sebagai Pelanggan</a>
+            <a class="btn btn-ghost-w" href="../login/login.php?sebagai=staf">Masuk sebagai Pekerja / Admin</a>
+        </div>
+    </section>
+    <p class="foot onboard-foot">&copy; 2026 Student Savior</p>
+</main>
+</body>
+</html>

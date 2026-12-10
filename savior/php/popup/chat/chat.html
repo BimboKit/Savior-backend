@@ -1,0 +1,57 @@
+<?php /* Popup "Chat Pesanan": kepala popup (judul + X) dengan warna sesuai jenis jasa */ ?>
+<?php sheet_buka('Chat Pesanan', $kembali ?? null, $temaChat); ?>
+
+    <?php /* Ringkasan pesanan yang sedang dibahas di chat ini */ ?>
+    <div class="chat-info">
+        <div>
+            <b><?= e($o['barang']) ?></b>
+            <small><?= e($o['jenis']) ?></small>
+            <small>Invoice <?= e($o['invoice']) ?></small>
+        </div>
+        <span class="status <?= e(status_kelas($o['status'])) ?>"><?= e($o['status']) ?></span>
+    </div>
+
+
+    <?php $bacaSaja = ($peran ?? 'customer') === 'admin'; $bisaKirim = !$bacaSaja && $statusChat === 'aktif'; ?>
+    <?php /* Akar komponen chat. Atribut data-* dibaca chat.js:
+             data-struk  : id pesanan (struk.id)
+             data-peran  : 'customer' (untuk dashboard pekerja nanti: 'pekerja')
+             data-status : aktif | tutup | selesai */ ?>
+    <input type="hidden" id="chat-csrf" value="<?= e(csrf_token()) ?>">
+    <div class="chat" id="chat" data-struk="<?= (int)$o['id'] ?>" data-peran="<?= e($peran ?? 'customer') ?>" data-saya="<?= e($saya ?? ($_SESSION['uid'] ?? '')) ?>" data-status="<?= $bisaKirim ? 'aktif' : ($bacaSaja ? 'selesai' : e($statusChat)) ?>">
+
+        <?php /* Daftar pesan: diisi chat.js (aria-live agar pembaca layar ikut membacakan) */ ?>
+        <div class="chat-log" id="chat-log" role="log" aria-live="polite" aria-label="Percakapan pesanan"></div>
+
+        <?php /* Keterangan kondisi sesi chat */ ?>
+        <?php if ($statusChat === 'tutup'): ?>
+            <p class="chat-note"><?= ($peran ?? 'customer') === 'customer' ? 'Chat dibuka setelah pesananmu diterima pekerja.' : 'Chat dibuka setelah pesanan diterima pekerja.' ?></p>
+        <?php elseif ($statusChat === 'selesai'): ?>
+            <p class="chat-note">Pesanan selesai. Percakapan ini hanya bisa dibaca.</p>
+        <?php endif; ?>
+        <?php if ($bacaSaja): ?>
+            <p class="chat-note">Mode pantau: admin hanya bisa membaca percakapan ini.</p>
+        <?php endif; ?>
+
+        <?php /* Kolom ketik pesan: sengaja BUKAN <form> agar tidak memicu peringatan "Tutup formulir?" */ ?>
+        <p class="chat-note chat-error" id="chat-error" role="alert" hidden></p>
+
+        <div class="chat-input">
+            <input
+                id="chat-teks"
+                type="text"
+                maxlength="500"
+                autocomplete="off"
+                placeholder="<?= $bisaKirim ? 'Tulis pesan...' : ($bacaSaja ? 'Mode pantau, hanya bisa dibaca' : ($statusChat === 'selesai' ? 'Percakapan sudah ditutup' : 'Chat belum tersedia')) ?>"
+                aria-label="Tulis pesan"
+                <?= $bisaKirim ? '' : 'disabled' ?>>
+            <button id="chat-kirim" class="chat-send" type="button" aria-label="Kirim pesan" <?= $bisaKirim ? '' : 'disabled' ?>>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+            </button>
+        </div>
+
+    </div>
+
+<?php /* Penutup sheet */ ?>
+<?php sheet_tutup(); ?>
+<script src="../popup/chat/chat.js"></script>

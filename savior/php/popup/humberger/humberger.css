@@ -1,0 +1,98 @@
+/* HAMBURGER — gaya khusus halaman ini */
+.menu-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    visibility: hidden;
+    transition: visibility 0s .35s;
+}
+
+.menu-layer .scrim {
+    position: absolute;
+    inset: 0;
+    background: rgba(8, 30, 50, .45);
+    opacity: 0;
+    transition: opacity .35s var(--ease);
+    cursor: default;
+}
+
+.menu-card {
+    position: absolute;
+    top: 64px;
+    right: max(16px, calc(50% - 204px));
+    width: min(260px, calc(100% - 32px));
+    background: var(--white);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0, 40, 80, .3);
+    opacity: 0;
+    transform: translateY(-10px) scale(.97);
+    transform-origin: top right;
+    transition: opacity .3s var(--ease), transform .45s var(--ease);
+}
+
+#menu-toggle:checked ~ .app .menu-layer {
+    visibility: visible;
+    transition-delay: 0s;
+}
+
+#menu-toggle:checked ~ .app .menu-layer .scrim {
+    opacity: 1;
+}
+
+#menu-toggle:checked ~ .app .menu-layer .menu-card {
+    opacity: 1;
+    transform: none;
+}
+
+.menu-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 12px 12px 18px;
+    background: var(--blue);
+    color: var(--white);
+    font-weight: 600;
+}
+
+.menu-top label {
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.menu-top label:hover {
+    background: rgba(255, 255, 255, .2);
+}
+
+.menu-card a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 18px;
+    font-size: 14px;
+    transition: background .2s, padding .2s;
+}
+
+.menu-card a:hover {
+    background: var(--blue-soft);
+    padding-left: 22px;
+}
+
+.menu-card a .ic {
+    color: var(--blue);
+}
+
+.menu-card hr {
+    border: 0;
+    height: 1px;
+    background: #EEF3F7;
+}
+
+.menu-card a.danger,
+.menu-card a.danger .ic {
+    color: var(--danger);
+}

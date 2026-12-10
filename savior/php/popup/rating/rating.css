@@ -1,0 +1,67 @@
+/* RATING PEKERJA — gaya popup rating (memakai warna tema fitur; .chat-info/.chat-demo dari chat.css) */
+.rating { margin-top: 14px; }
+.rating-judul { margin: 0 0 12px; font-size: 15px; font-weight: 600; text-align: center; }
+.rating-bintang { display: flex; justify-content: center; gap: 6px; }
+.bintang { padding: 4px; border: 0; background: none; cursor: pointer; line-height: 0; -webkit-tap-highlight-color: transparent; }
+.bintang svg { fill: none; stroke: var(--blue-line); stroke-width: 1.6; stroke-linejoin: round; transition: transform .15s var(--ease), fill .15s, stroke .15s; }
+.bintang.on svg { fill: #FFB400; stroke: #FFB400; }
+.bintang:hover svg { transform: scale(1.12); }
+.bintang:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; border-radius: 8px; }
+.rating-baca .bintang { cursor: default; padding: 2px; }
+.rating-baca .bintang svg { width: 32px; height: 32px; }
+.rating-baca .bintang:hover svg { transform: none; }
+.rating-label { margin: 6px 0 16px; font-size: 13px; text-align: center; color: var(--muted); min-height: 20px; }
+.rating-field { display: block; margin-bottom: 6px; font-size: 13px; font-weight: 500; }
+.rating textarea {
+    width: 100%; padding: 12px 14px; resize: none; box-sizing: border-box;
+    border: 1px solid var(--blue-line); border-radius: 14px; background: var(--white);
+    font: inherit; font-size: 14px; color: var(--ink);
+}
+.rating textarea:focus { outline: 2px solid var(--blue); outline-offset: 1px; }
+.rating-hitung, .rating-catatan { display: block; margin: 4px 0 14px; font-size: 11.5px; color: var(--muted); }
+.rating-catatan { text-align: center; margin-top: 12px; }
+.rating-komentar { margin: 12px 0 0; padding: 10px 14px; border-radius: 12px; background: var(--blue-soft); font-size: 13.5px; line-height: 1.5; word-break: break-word; white-space: pre-wrap; }
+.rating-komentar:empty { display: none; }
+.rating #rating-kirim:disabled { opacity: .5; cursor: not-allowed; }
+.rating .btn-block { width: 100%; }
+
+/* ringkasan pesanan + penanda demo + tombol hapus (sama dengan popup chat) */
+.chat-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 14px;
+    border: 1px solid var(--blue-line);
+    border-radius: 16px;
+    background: var(--blue-soft);
+}
+
+.chat-info b { display: block; font-size: 14px; font-weight: 600; line-height: 1.3; }
+.chat-info small { display: block; margin-top: 2px; font-size: 11.5px; color: var(--muted); word-break: break-all; }
+.chat-info .status { flex-shrink: 0; font-size: 12px; text-align: right; }
+.chat-info .status:not(.done):not(.bad) { color: var(--muted); }
+
+.chat-demo {
+    margin: 10px 0 0;
+    padding: 8px 12px;
+    border-radius: 12px;
+    background: #FFF7E0;
+    color: #8A6100;
+    font-size: 11.5px;
+    line-height: 1.5;
+}
+
+
+.chat-reset {
+    align-self: center;
+    padding: 4px 8px;
+    border: 0;
+    background: none;
+    color: var(--muted);
+    font: inherit;
+    font-size: 11.5px;
+    text-decoration: underline;
+    cursor: pointer;
+}
+.rating .chat-reset { display: block; margin: 8px auto 0; }

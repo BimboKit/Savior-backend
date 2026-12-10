@@ -1,0 +1,41 @@
+<?php /* Popup "Antar Jemput": pembuka sheet (judul, tanpa tombol kembali, tema anjem) */ ?>
+<?php sheet_buka('Antar Jemput', null, 'anjem'); ?>
+    <?php /* Kartu info: ikon motor + penjelasan singkat layanan (kelas .info-card) */ ?>
+    <div class="info-card">
+        <div class="info-ic"><?= icon('bike', 24) ?></div>
+        <div>
+            <b>Jasa Antar Jemput</b>
+            <p>
+                Butuh dianter atau dijemput ke kampus?
+                Kamu bisa pesan pekerja buat antar sampai tujuan kok!
+            </p>
+        </div>
+    </div>
+    <?php /* Judul dan keterangan bagian rute (.judul-rute, .sub-rute) */ ?>
+    <h3 class="judul-rute">Mau Kemana?</h3>
+    <p class="muted small sub-rute">Cek rutemu disini &middot; Motor</p>
+
+    <?php /* Form pesanan antar jemput: dikirim lewat POST ke dashboard.php */ ?>
+    <form class="stack" method="POST" action="dashboard.php">
+    <?= csrf_field() ?>
+        <?php /* Data tersembunyi: jenis aksi pesanan */ ?>
+        <input type="hidden" name="aksi" value="anjem">
+        <?php /* blok_nama(): kolom nama pemesan, terisi dari variabel $nama */ ?>
+        <?php blok_nama($nama); ?>
+        <?php /* blok_lokasi(): kolom titik jemput dan titik antar */ ?>
+        <?php blok_lokasi(
+            'masukan alamat penjemputan (cth : jl.Horizon / kampus Horizon)',
+            'jemput',
+            'masukan alamat pengantaran (cth : jl.tuparev / alun-alun karawang)',
+            'antar',
+            '',
+            '',
+            false,
+            true
+        ); ?>
+       
+        <?php /* Tombol kirim pesanan */ ?>
+        <button class="btn btn-primary" type="submit">Pesan Sekarang</button>
+    </form>
+<?php /* Penutup sheet */ ?>
+<?php sheet_tutup();

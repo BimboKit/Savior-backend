@@ -1,0 +1,64 @@
+{
+  "nodes": [
+    {
+      "id": "savior_assets_icon_administrasi_svg",
+      "label": "icon_administrasi.svg",
+      "file_type": "image",
+      "source_file": "C:\\laragon\\www\\Savior\\savior\\assets\\icon_administrasi.svg",
+      "source_location": "L1-L3",
+      "properties": {
+        "width": 28,
+        "height": 36,
+        "viewBox": "0 0 28 36",
+        "format": "svg"
+      }
+    },
+    {
+      "id": "savior_assets_icon_administrasi_document_path",
+      "label": "White Folded Document Icon Path",
+      "file_type": "image",
+      "source_file": "C:\\laragon\\www\\Savior\\savior\\assets\\icon_administrasi.svg",
+      "source_location": "L2",
+      "properties": {
+        "element": "path",
+        "fill": "white"
+      }
+    },
+    {
+      "id": "savior_assets_icon_administrasi_administrasi_concept",
+      "label": "Administrasi UI Icon",
+      "file_type": "concept",
+      "source_file": "C:\\laragon\\www\\Savior\\savior\\assets\\icon_administrasi.svg",
+      "source_location": "L1-L3",
+      "properties": {
+        "domain": "administration"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source": "savior_assets_icon_administrasi_svg",
+      "target": "savior_assets_icon_administrasi_document_path",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\laragon\\www\\Savior\\savior\\assets\\icon_administrasi.svg",
+      "source_location": "L1-L2"
+    },
+    {
+      "source": "savior_assets_icon_administrasi_svg",
+      "target": "savior_assets_icon_administrasi_administrasi_concept",
+      "relation": "represents",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "C:\\laragon\\www\\Savior\\savior\\assets\\icon_administrasi.svg",
+      "source_location": "L1-L3"
+    }
+  ],
+  "hyperedges": [],
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "coverage": {
+    "C:\\laragon\\www\\Savior\\savior\\assets\\icon_administrasi.svg": 3
+  }
+}

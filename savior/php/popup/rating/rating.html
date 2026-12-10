@@ -1,0 +1,58 @@
+<?php /* Popup "Rating Pekerja" (tampilan mengikuti frontend). Form dikirim ke dashboard.php dengan aksi=rating. */ ?>
+<?php sheet_buka('Rating Pekerja', null, $temaRating); ?>
+
+    <?php /* Ringkasan pesanan yang dinilai */ ?>
+    <div class="chat-info">
+        <div>
+            <b><?= e($o['barang']) ?></b>
+            <small><?= e($o['jenis']) ?></small>
+            <small>Invoice <?= e($o['invoice']) ?></small>
+            <?php if (!empty($o['pekerja_nama'])): ?>
+                <small>Pekerja: <?= e($o['pekerja_nama']) ?></small>
+            <?php endif; ?>
+        </div>
+        <span class="status <?= e(status_kelas($o['status'])) ?>"><?= e($o['status']) ?></span>
+    </div>
+
+    <?php if ($o['rating'] !== null): ?>
+        <?php /* Sudah dinilai: tampilkan hasil saja (rating hanya sekali per pesanan) */ ?>
+        <div class="rating">
+            <p class="rating-judul">Terima kasih atas penilaianmu!</p>
+            <div class="rating-bintang rating-baca" aria-label="Rating <?= (int)$o['rating'] ?> dari 5">
+                <?php for ($i = 1; $i <= 5; $i++): ?>
+                    <span class="bintang<?= $i <= $o['rating'] ? ' on' : '' ?>">
+                        <svg width="32" height="32" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg>
+                    </span>
+                <?php endfor; ?>
+            </div>
+            <small class="rating-catatan">Rating hanya bisa diberikan satu kali untuk setiap pesanan.</small>
+        </div>
+    <?php else: ?>
+        <?php /* Formulir penilaian: bintang 1-5 + komentar opsional */ ?>
+        <form class="rating" id="rating" method="POST" action="dashboard.php" novalidate>
+            <?= csrf_field() ?>
+            <input type="hidden" name="aksi" value="rating">
+            <input type="hidden" name="struk_id" value="<?= (int)$o['id'] ?>">
+            <input type="hidden" name="nilai" id="rating-nilai" value="">
+
+            <p class="rating-judul">Bagaimana pelayanan pekerjanya?</p>
+            <div class="rating-bintang" id="rating-bintang" role="radiogroup" aria-label="Pilih bintang 1 sampai 5">
+                <?php for ($i = 1; $i <= 5; $i++): ?>
+                    <button type="button" class="bintang" role="radio" aria-checked="false" data-nilai="<?= $i ?>" aria-label="<?= $i ?> bintang">
+                        <svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg>
+                    </button>
+                <?php endfor; ?>
+            </div>
+            <p class="rating-label" id="rating-label">Ketuk bintang untuk menilai</p>
+
+            <label class="rating-field" for="rating-teks">Komentar (opsional)</label>
+            <textarea id="rating-teks" name="komentar" maxlength="300" rows="4" placeholder="Ceritakan pengalamanmu..."></textarea>
+            <small class="rating-hitung"><span id="rating-sisa">300</span> karakter tersisa</small>
+
+            <button class="btn btn-primary btn-block" id="rating-kirim" type="submit" disabled>Kirim Rating</button>
+            <small class="rating-catatan">Rating hanya bisa diberikan satu kali untuk setiap pesanan.</small>
+        </form>
+    <?php endif; ?>
+
+<?php sheet_tutup(); ?>
+<script src="../popup/rating/rating.js"></script>

@@ -1,0 +1,66 @@
+<?php /* Popup "User Profil": pembuka sheet (judul, tombol kembali ke dashboard) */ ?>
+<?php sheet_buka('User Profil'); ?>
+    <?php /* Baris ID pengguna: diambil dari $_SESSION['user'] (kelas .profile-row) */ ?>
+    <div class="profile-row"><small>User ID</small><b><?= e($_SESSION['user']) ?></b></div>
+    <?php /* Baris nama pengguna: kolom hanya-baca; tombol pensil DI DALAM kolom membuka mode edit (js/app.js) */ ?>
+    <form class="profile-row profile-edit" method="POST" action="dashboard.php" data-edit-nama data-ajax="profil">
+    <?= csrf_field() ?>
+        <input type="hidden" name="aksi" value="ubahnama">
+        <label for="nama-baru"><small>User Name</small></label>
+        <div class="input-wrap">
+            <input
+                class="input has-icon-r"
+                id="nama-baru"
+                type="text"
+                name="nama_baru"
+                value="<?= e($_SESSION['nama'] ?? '') ?>"
+                maxlength="60"
+                autocomplete="name"
+                required
+                readonly>
+            <?php /* Tombol edit (ikon pensil) di sisi kanan dalam kolom */ ?>
+            <button class="edit-btn" type="button" aria-label="Ubah username"><?= icon('pencil', 20) ?></button>
+        </div>
+        <?php /* Muncul setelah pensil ditekan */ ?>
+        <div class="edit-aksi" hidden>
+            <button class="btn btn-primary" type="submit">Simpan</button>
+            <button class="btn btn-outline" type="button" data-batal>Batal</button>
+        </div>
+    </form>
+    <?php /* Form ganti kata sandi sendiri oleh user */ ?>
+    <details class="profile-row profile-pass">
+        <summary><span>Ganti Kata Sandi</span><?= icon('lock', 18) ?></summary>
+        <form class="stack-sm" method="POST" action="dashboard.php" data-ajax="profil">
+            <?= csrf_field() ?>
+            <input type="hidden" name="aksi" value="ubahsandi">
+            <div class="field">
+                <label for="sandi-lama"><small>Kata Sandi Lama</small></label>
+                <div class="input-wrap">
+                    <input class="input has-icon-r" id="sandi-lama" type="password" name="sandi_lama"
+                           placeholder="Masukkan kata sandi lama" autocomplete="current-password" required>
+                    <?= tombol_mata() ?>
+                </div>
+            </div>
+            <div class="field">
+                <label for="sandi-baru"><small>Kata Sandi Baru (min. 8 karakter)</small></label>
+                <div class="input-wrap">
+                    <input class="input has-icon-r" id="sandi-baru" type="password" name="sandi_baru"
+                           placeholder="Minimal 8 karakter" minlength="8" autocomplete="new-password" required>
+                    <?= tombol_mata() ?>
+                </div>
+            </div>
+            <div class="field">
+                <label for="konfirmasi-sandi"><small>Konfirmasi Kata Sandi Baru</small></label>
+                <div class="input-wrap">
+                    <input class="input has-icon-r" id="konfirmasi-sandi" type="password" name="konfirmasi_sandi"
+                           placeholder="Ulangi kata sandi baru" minlength="8" autocomplete="new-password" required>
+                    <?= tombol_mata() ?>
+                </div>
+            </div>
+            <button class="btn btn-primary" type="submit">Simpan Kata Sandi</button>
+        </form>
+    </details>
+<?php /* Tombol Keluar di kanan bawah, dengan ikon pintu */ ?>
+    <div class="profile-out"><form method="POST" action="../logout.php" class="logout-form"><?= csrf_field() ?><button class="btn btn-outline" type="submit"><?= icon('door', 18) ?>Keluar</button></form></div>
+<?php /* Penutup sheet */ ?>
+<?php sheet_tutup();

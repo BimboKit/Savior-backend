@@ -1,0 +1,9 @@
+/* DAFTAR — gaya khusus halaman daftar akun (kerangka ada di shared/css/auth.css) */
+.submit {
+    margin-top: 6px;
+}
+
+/* teks "Sudah punya akun? Masuk" */
+.to-login {
+    margin-top: 20px;
+}

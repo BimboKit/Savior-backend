@@ -1,0 +1,497 @@
+/* ==========================================================
+   PEKERJA CSS — Gaya halaman portal pekerja / savior
+   ========================================================== */
+
+.pekerja .home-head {
+    gap: 10px;
+}
+
+.pekerja .brand {
+    flex-shrink: 0;
+}
+
+.pekerja .admin-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    min-width: 0;
+    flex: 1;
+}
+
+.pekerja .admin-badge {
+    background: rgba(255, 255, 255, 0.22);
+    color: #fff;
+    padding: 5px 12px;
+    border-radius: 99px;
+    font-size: 12px;
+    font-weight: 600;
+    max-width: 145px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex-shrink: 1;
+}
+
+.pekerja .logout-form {
+    flex-shrink: 0;
+}
+
+.pekerja .admin-out {
+    white-space: nowrap;
+}
+
+@media (min-width: 640px) {
+    .pekerja .admin-badge {
+        max-width: 280px;
+    }
+}
+
+.pekerja .section-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    margin: 15 0 14px;
+}
+
+.pekerja .section-head p {
+    line-height: 1.5;
+}
+
+.pekerja-page {
+    background: #F4F8FB;
+    min-height: 100vh;
+    padding-bottom: 60px;
+}
+
+.app-header {
+    background: #FFFFFF;
+    border-bottom: 1px solid var(--blue-line);
+    box-shadow: var(--shadow-sm);
+    position: sticky;
+    top: 0;
+    z-index: 30;
+}
+
+.header-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 12px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.pekerja-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 24px 16px;
+}
+
+.user-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #EAF4FD;
+    padding: 6px 12px;
+    border-radius: 99px;
+    font-size: 13px;
+    color: var(--blue-dark);
+}
+
+.role-tag {
+    background: var(--blue);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 6px;
+    border-radius: 6px;
+    letter-spacing: .5px;
+}
+
+.btn-logout {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--danger);
+    text-decoration: none;
+    padding: 6px 14px;
+    border-radius: 99px;
+    border: 1px solid #FFD5D5;
+    background: #FFF5F5;
+    transition: all .2s;
+}
+
+.btn-logout:hover {
+    background: #FFE8E8;
+}
+
+/* Pengaturan Layanan */
+.layanan-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.layanan-checkboxes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.layanan-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    background: #FFFFFF;
+    border: 1.5px solid #D6E6F5;
+    border-radius: 12px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--text);
+    cursor: pointer;
+    transition: all .2s;
+    flex: 1 1 calc(50% - 4px);
+    min-width: 0;
+}
+
+@media (min-width: 640px) {
+    .layanan-chip {
+        flex: 0 0 auto;
+        padding: 10px 18px;
+        font-size: 14px;
+    }
+}
+
+.layanan-chip input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--blue);
+    cursor: pointer;
+}
+
+.layanan-chip.active {
+    border-color: var(--blue);
+    background: #F0F7FF;
+    color: var(--blue-dark);
+}
+
+.layanan-action {
+    display: flex;
+    align-items: center;
+    gap: 8px 14px;
+    flex-wrap: wrap;
+}
+
+
+
+/* Grid Kolom Tugas */
+.pekerja-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+}
+
+.pekerja .orders {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-items: stretch;
+}
+
+@media (min-width: 860px) {
+    .pekerja-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 28px;
+    }
+
+    .pekerja .orders {
+        gap: 20px;
+    }
+}
+
+.order-card {
+    background: #FFFFFF;
+    border: 1px solid var(--blue-line);
+    border-radius: 20px;
+    padding: 18px 20px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    height: 100%;
+    margin-bottom: 0;
+}
+
+.order-card.active-card {
+    border-color: #A3D0F7;
+    background: #FCFDFF;
+    box-shadow: 0 4px 16px rgba(10, 122, 217, 0.08);
+}
+
+.order-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.order-head-info {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.order-inv {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    font-family: monospace;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 99px;
+    white-space: nowrap;
+}
+
+.b-kategori {
+    background: #F1F4F8;
+    color: #475569;
+}
+
+.b-pending {
+    background: #FFF8E1;
+    color: #B45309;
+}
+
+.b-pesananditerima, .b-accepted {
+    background: #E0F2FE;
+    color: #0369A1;
+}
+
+.b-sedangdiproses, .b-on_progress {
+    background: #FEF3C7;
+    color: #D97706;
+}
+
+.b-selesai, .b-pesanantiba, .b-completed {
+    background: #DCFCE7;
+    color: #15803D;
+}
+
+.order-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--blue-dark);
+    margin: 0;
+}
+
+.order-detail-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 13px;
+    background: #F9FBFC;
+    padding: 10px 12px;
+    border-radius: 12px;
+}
+
+.order-detail-list .row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.order-detail-list .row span:first-child {
+    color: var(--muted);
+    flex-shrink: 0;
+}
+
+.order-detail-list .row > :last-child {
+    text-align: right;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.link-maps {
+    color: var(--blue);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.link-maps:hover {
+    text-decoration: underline;
+}
+
+.order-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 6px;
+    border-top: 1px dashed #E2E8F0;
+    font-size: 14px;
+}
+
+.order-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 8px;
+}
+
+.btn-chat {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: var(--blue-soft);
+    color: var(--blue-dark);
+    font-weight: 700;
+    font-size: 13px;
+    padding: 10px 14px;
+    border-radius: 14px;
+    text-decoration: none;
+    transition: background .2s;
+}
+
+.btn-chat:hover {
+    background: #D9ECFB;
+}
+
+.btn-block {
+    width: 100%;
+}
+
+.btn-success {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-family: inherit;
+    font-size: 13.5px;
+    line-height: 1.3;
+    background: var(--ok);
+    color: #fff;
+    border: none;
+    padding: 12px 16px;
+    border-radius: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .2s;
+}
+
+.btn-success:hover {
+    background: #059669;
+}
+
+.btn-danger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-family: inherit;
+    background: var(--danger);
+    color: #fff;
+    border: none;
+    border-radius: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-disabled {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-family: inherit;
+    font-size: 13px;
+    line-height: 1.3;
+    background: #E2E8F0;
+    color: #94A3B8;
+    border: none;
+    padding: 12px 14px;
+    border-radius: 14px;
+    font-weight: 600;
+    cursor: not-allowed;
+}
+
+.lepas-details {
+    margin-top: 4px;
+    font-size: 12px;
+}
+
+.lepas-details summary {
+    color: var(--danger);
+    font-weight: 600;
+    cursor: pointer;
+    padding: 4px 0;
+}
+
+.lepas-form {
+    display: flex;
+    gap: 6px;
+    margin-top: 6px;
+}
+
+.input-sm {
+    padding: 6px 10px;
+    font-size: 12px;
+    flex: 1;
+}
+
+.btn-sm {
+    padding: 6px 12px;
+    font-size: 12px;
+}
+
+/* History Grid */
+.orders-history-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 14px;
+}
+
+.history-item {
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.history-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.history-foot {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--muted);
+    border-top: 1px dashed #E2E8F0;
+    padding-top: 6px;
+    margin-top: 4px;
+}
+
+
+/* Pemesan di kartu tugas: nama di atas, email di bawah (tidak meluber) */
+.akun-pemesan { display: block; margin-top: 2px; font-size: 12px; font-weight: 400; color: var(--muted); word-break: break-all; }

@@ -1,0 +1,34 @@
+<?php /* Popup "Riwayat Transaksi": pembuka sheet (judul + tombol X) */ ?>
+<?php sheet_buka('Riwayat Transaksi'); ?>
+    <?php /* Subjudul daftar (kelas .sub) */ ?>
+    <p class="sub">Aktivitas</p>
+    <?php if (!$daftar): ?>
+        <div class="empty">Belum ada transaksi.</div>
+    <?php endif; ?>
+    <?php /* Ulangi tiap transaksi di $daftar: $i = urutan, $o = data pesanan */ ?>
+    <?php foreach ($daftar as $i => $o): ?>
+        <div class="notif riwayat-item reveal" style="--d:<?= $i ?>">
+            <?php /* Kolom kiri: nama barang, jenis layanan, dan waktu pesan */ ?>
+            <div>
+                <b><?= e($o['barang']) ?></b><small
+                    ><?= e($o['jenis']) ?></small><small
+                    ><?= date('d-m-Y H:i', $o['waktu']) ?></small>
+            </div>
+            <?php /* Kolom kanan: status pesanan + pintasan chat (abu-abu sebelum pekerja menerima; disembunyikan bila dibatalkan) */ ?>
+            <div class="riwayat-side">
+                <span class="status <?= e(status_kelas($o['status'])) ?>"><?= e($o['status']) ?></span>
+                <?php if ($o['status'] === STATUS_MENUNGGU): ?>
+                    <span class="link is-disabled" aria-disabled="true" title="Chat aktif setelah pesananmu diterima pekerja">Buka chat</span>
+                    <small class="riwayat-hint">Chat aktif setelah diterima</small>
+                <?php elseif ($o['status'] !== STATUS_BATAL): ?>
+                    <a class="link" href="dashboard.php?p=chat&amp;id=<?= (int)$o['id'] ?>">Buka chat</a>
+                <?php endif; ?>
+                <?php /* Rating pekerja: pesanan selesai yang punya pekerja (popup rating) */ ?>
+                <?php if (($o['status_db'] ?? '') === 'COMPLETED' && !empty($o['pekerja_id'])): ?>
+                    <a class="link" href="dashboard.php?p=rating&amp;id=<?= (int)$o['id'] ?>"><?= $o['rating'] !== null ? '&#9733; ' . (int)$o['rating'] . '/5 &middot; Lihat Rating' : 'Beri rating' ?></a>
+                <?php endif; ?>
+            </div>
+        </div>
+    <?php endforeach; ?>
+<?php /* Penutup sheet */ ?>
+<?php sheet_tutup(); ?>

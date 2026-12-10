@@ -1,0 +1,88 @@
+/* CHECKOUT — gaya khusus halaman ini */
+.stepper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 8px 8px 16px;
+    border: 1px solid var(--blue-line);
+    border-radius: 16px;
+    margin-bottom: 14px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.stepper div {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.stepper input {
+    width: 64px;
+    padding: 6px 4px 6px 10px;
+    border: 1.5px solid var(--blue-line);
+    border-radius: 10px;
+    text-align: center;
+    font-weight: 600;
+    background: var(--white);
+    outline: none;
+}
+
+.stepper input:focus { border-color: var(--blue); }
+
+/* anak panah naik/turun selalu terlihat (bawaan browser, tidak hanya saat disorot) */
+.stepper input::-webkit-inner-spin-button,
+.stepper input::-webkit-outer-spin-button {
+    opacity: 1;
+    height: 28px;
+}
+
+.pay-row {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.pay-row img {
+    width: 72px;
+    height: 72px;
+    border-radius: 14px;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.pay-row b {
+    font-size: 13px;
+    display: block;
+}
+
+.pay-row small {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.pay-lines {
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+.pay-lines div {
+    display: flex;
+    justify-content: space-between;
+    color: var(--muted);
+}
+
+.pay-total {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 12px;
+    margin-top: 12px;
+    border-top: 1px dashed var(--blue-line);
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.pay-row > div:last-child {
+    flex: 1;
+    min-width: 0;
+}

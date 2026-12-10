@@ -1,0 +1,11 @@
+<?php /* Form "Ambil Paket / Barang Lain" — tampil di tab "Ambil Paket" pada popup Jastip (jastip.html).
+         Tanpa peta: lokasi & rute, berat item, dan catatan. */ ?>
+<form class="stack" method="POST" action="dashboard.php">
+    <?= csrf_field() ?>
+    <input type="hidden" name="aksi" value="ambilpaket">
+    <?php blok_nama($nama); ?>
+    <?php /* Lokasi & rute (tanpa peta) + perkiraan jarak */ ?>
+    <?php blok_lokasi('Cari titik pengambilan', 'ambil', 'Cari titik tujuan', 'tujuan', '', '', false, true); ?>
+    <?php blok_catatan('Catatan untuk pekerja (opsional)'); ?>
+    <button class="btn btn-primary" type="submit">Pesan Sekarang</button>
+</form>

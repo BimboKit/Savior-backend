@@ -1,0 +1,31 @@
+<?php /* Popup "Makanan Lain": titip beli makanan pilihan sendiri (tema jastip) */ ?>
+<?php sheet_buka('Makanan Lain', null, 'jastip'); ?>
+    <div class="info-card">
+        <div class="info-ic"><?= icon('cart', 24) ?></div>
+        <div>
+            <b>Titip Beli Makanan Lain</b>
+            <p>Mau makanan selain menu kampus? Sebutkan pesananmu, pekerja yang belikan.</p>
+        </div>
+    </div>
+
+    <form class="stack" method="POST" action="dashboard.php">
+    <?= csrf_field() ?>
+        <input type="hidden" name="aksi" value="makananlain">
+        <?php blok_nama($nama); ?>
+
+        <?php /* Nama makanan yang dititipkan */ ?>
+        <span class="label-sm" style="margin-top:0">Makanan yang Dititip</span>
+        <div class="box">
+            <input class="input" type="text" name="makanan" maxlength="80" required
+                   placeholder="Contoh: Nasi goreng + es teh">
+        </div>
+
+        <?php /* Lokasi & rute (tanpa peta) + perkiraan jarak untuk estimasi */ ?>
+        <?php blok_lokasi('Cari titik pengambilan pesanan', 'ambil', 'Cari titik tujuan', 'tujuan', '', '', false, true); ?>
+
+        <?php blok_catatan('Catatan untuk pekerja (opsional)'); ?>
+
+        <?php blok_estimasi(['dasar' => TARIF_JASTIP_LAIN_DASAR]); ?>
+        <button class="btn btn-primary" type="submit">Pesan Sekarang</button>
+    </form>
+<?php sheet_tutup();

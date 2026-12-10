@@ -1,0 +1,38 @@
+<?php /* Popup "Jasa Titip": pembuka sheet (judul + tombol X, tema jastip) */ ?>
+<?php sheet_buka('Jasa Titip', null, 'jastip'); ?>
+    <?php /* Kartu info: ikon tas + penjelasan singkat layanan (kelas .info-card) */ ?>
+    <div class="info-card">
+        <div class="info-ic"><?= icon('bag', 24) ?></div>
+        <div>
+            <b>Jasa Titip</b>
+            <p>Mager keluar tapi pingin sesuatu? Kamu bisa titip pekerja buat belikan lho!</p>
+        </div>
+    </div>
+
+    <?php /* Tab: Jastip Makanan | Ambil Paket (dipilih lewat ?tab= di alamat) */ ?>
+    <div class="chips" role="tablist">
+        <a class="chip <?= $tab === 'makanan' ? 'on' : '' ?>" role="tab" href="dashboard.php?p=jastip">Jastip Makanan</a>
+        <a class="chip <?= $tab === 'paket' ? 'on' : '' ?>" role="tab" href="dashboard.php?p=jastip&amp;tab=paket">Ambil Paket</a>
+    </div>
+
+    <?php if ($tab === 'paket'): ?>
+        <?php include __DIR__ . '/../ambilpaket/ambilpaket.html'; ?>
+    <?php else: ?>
+    <?php /* Kartu opsi makanan: data dari opsi_jastip() (shared/data_opsi.php) */ ?>
+    <div class="menu-grid">
+    <?php foreach ($daftar_opsi as $n => $o): ?>
+        <a class="food reveal" style="--d:<?= $n + 1 ?>" href="<?= e($o['href']) ?>">
+            <?php if (!empty($o['foto'])): ?>
+                <img src="<?= e($o['foto']) ?>" alt="<?= e($o['judul']) ?>" loading="lazy">
+            <?php else: ?>
+                <span class="food-ic"><?= icon($o['ikon'], 40) ?></span>
+            <?php endif; ?>
+            <div class="food-body">
+                <b><?= e($o['judul']) ?></b>
+            </div>
+        </a>
+    <?php endforeach; ?>
+    </div>
+    <?php endif; ?>
+<?php /* Penutup sheet */ ?>
+<?php sheet_tutup();

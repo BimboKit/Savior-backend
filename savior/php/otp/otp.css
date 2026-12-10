@@ -1,0 +1,60 @@
+/* OTP — gaya khusus halaman ini */
+.otp {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px 14px;
+    max-width: 300px;
+    margin: 6px auto 4px;
+}
+
+.otp input {
+    width: 100%;
+    aspect-ratio: 1;
+    text-align: center;
+    font-size: 22px;
+    font-weight: 600;
+    border: 1.5px solid var(--blue-line);
+    border-radius: 50%;
+    background: var(--white);
+    outline: none;
+    transition: border-color .2s, box-shadow .2s, transform .2s;
+}
+
+.otp input:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 4px rgba(var(--blue-rgb), .14);
+    transform: scale(1.06);
+}
+
+.otp.invalid input {
+    border-color: var(--danger);
+    animation: shake .35s;
+}
+
+.demo-chip {
+    display: inline-flex;
+    margin: 14px auto 0;
+    padding: 6px 12px;
+    border-radius: 99px;
+    background: var(--blue-soft);
+    color: var(--blue-dark);
+    font-size: 11.5px;
+}
+
+@media (max-width: 360px) {
+    .otp {
+        gap: 10px;
+    }
+}
+
+.otp-label {
+    font-weight: 500;
+}
+
+.otp-error {
+    justify-content: center;
+}
+
+.otp-submit {
+    margin-top: 10px;
+}

@@ -1,0 +1,43 @@
+<?php /* Popup "Urusan Kampus": pembuka sheet (judul, tanpa tombol kembali, tema urusan) */ ?>
+<?php sheet_buka('Urusan Kampus', null, 'urusan'); ?>
+    <?php /* Kartu info: ikon dokumen + penjelasan singkat layanan (kelas .info-card) */ ?>
+    <div class="info-card">
+        <div class="info-ic"><?= icon('doc', 24) ?></div>
+        <div>
+            <b>Urusan Kampus</b>
+            <p>
+                Mager ke kampus buat urusan administrasi, SIBAK, atau berkas?
+                Kamu bisa titip pekerja buat urusin urusanmu lho!
+            </p>
+        </div>
+    </div>
+    <?php /* Judul bagian cerita kendala (.judul-cerita) */ ?>
+    <h3 class="judul-cerita">Ceritakan Kendalamu Disini!</h3>
+
+    <?php /* Form pesanan urusan kampus: dikirim lewat POST ke dashboard.php */ ?>
+    <form class="stack" method="POST" action="dashboard.php">
+    <?= csrf_field() ?>
+        <?php /* Data tersembunyi: jenis aksi pesanan */ ?>
+        <input type="hidden" name="aksi" value="berkas">
+        <?php /* blok_nama(): kolom nama pemesan, terisi dari variabel $nama */ ?>
+        <?php blok_nama($nama); ?>
+        <?php /* Kotak isian (.box): nama urusan dan deskripsinya, keduanya wajib diisi */ ?>
+        <div class="box stack-sm">
+            <input
+                class="input"
+                type="text"
+                name="berkas"
+                placeholder="apa yang mau diurus? (mis. urus jadwal, administrasi, dan lainnya)"
+                required>
+            <textarea
+                class="input"
+                name="deskripsi"
+                placeholder="Deskripsikan urusan kamu"
+                required></textarea>
+        </div>
+
+        <?php /* Tombol kirim pesanan */ ?>
+        <button class="btn btn-primary" type="submit">Pesan Sekarang</button>
+    </form>
+<?php /* Penutup sheet */ ?>
+<?php sheet_tutup();

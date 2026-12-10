@@ -1,0 +1,5 @@
+# File tampilan (.html) berisi kode PHP dan hanya boleh dimuat lewat file .php
+# di foldernya. Jika dibuka langsung di browser -> ditolak (bukan menampilkan sintaks PHP).
+<FilesMatch "\.html$">
+    Require all denied
+</FilesMatch>

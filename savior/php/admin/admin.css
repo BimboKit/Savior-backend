@@ -1,0 +1,309 @@
+/* ADMIN — gaya khusus dashboard admin (kerangka umum memakai dashboard/dashboard.css) */
+
+/* header: penanda "Admin" + tombol keluar */
+.admin-actions { align-items: center; gap: 10px; }
+
+.admin-badge {
+    padding: 4px 14px;
+    border-radius: 99px;
+    background: rgba(255, 255, 255, .22);
+    color: var(--white);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.admin-out { width: auto; min-height: 36px; padding: 6px 16px; font-size: 13px; }
+
+/* kartu aktif milik admin tidak bisa dibuka (hanya info jumlah) */
+.live-static { cursor: default; }
+
+/* dua kolom di desktop: formulir tambah pekerja | daftar pekerja */
+.admin-grid { display: block; }
+
+.panel {
+    padding: 20px 18px;
+    border: 1px solid var(--blue-line);
+    border-radius: 22px;
+    background: var(--white);
+    box-shadow: var(--shadow-sm);
+}
+
+.panel .field label { display: block; font-size: 12px; font-weight: 500; margin-bottom: 6px; }
+
+/* pilihan berbentuk pil (kotak centang / radio tersembunyi) */
+.pick { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.pick-item { cursor: pointer; }
+
+.pick-item span {
+    display: inline-block;
+    padding: 8px 16px;
+    border: 1.5px solid var(--blue-line);
+    border-radius: 99px;
+    background: var(--white);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink);
+    transition: background .25s, color .25s, border-color .25s, transform .2s;
+}
+
+.pick-item:hover span { transform: translateY(1px) scale(.97); }
+
+.pick-item input:checked + span {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: var(--white);
+}
+
+.pick-item.c-jastip input:checked + span { background: #F97316; border-color: #F97316; }
+.pick-item.c-anjem input:checked + span { background: #12A150; border-color: #12A150; }
+
+.pick-item input:focus-visible + span { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+/* kartu pekerja */
+.worker-list { display: flex; flex-direction: column; gap: 12px; }
+
+.wcard {
+    padding: 14px 16px;
+    border: 1px solid var(--blue-line);
+    border-radius: 20px;
+    background: var(--white);
+    box-shadow: var(--shadow-sm);
+}
+
+.wcard.off { opacity: .72; }
+
+.wcard-top { display: flex; align-items: flex-start; gap: 12px; }
+.wcard-top .worker-info { flex: 1; min-width: 0; }
+.wmail { word-break: break-all; }
+
+.wstate {
+    flex-shrink: 0;
+    padding: 2px 10px;
+    border-radius: 99px;
+    background: #EEF3F7;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.wstate.on { background: #E3F6EA; color: #0E7F40; }
+
+.wcard-aksi { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+
+.mini {
+    padding: 6px 14px;
+    border: 1.5px solid var(--blue);
+    border-radius: 99px;
+    background: var(--white);
+    color: var(--blue-dark);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .2s, transform .2s;
+}
+
+.mini:hover { background: var(--blue-soft); transform: translateY(1px) scale(.96); }
+.mini.bad { border-color: var(--danger); color: var(--danger); }
+.mini.bad:hover { background: #FFF1F1; }
+
+.admin .order-cancel .btn { min-height: 42px; }
+
+/* Kotak kredensial & bar pencarian/filter */
+.cred-box {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 16px;
+    padding: 12px 16px;
+    border: 1.5px solid #9bd1b5;
+    border-radius: 16px;
+    background: #effaf3;
+    color: #0e5a33;
+    font-size: 13px;
+}
+.cred-box[hidden] { display: none; }
+.cred-box code {
+    background: #fff;
+    padding: 2px 7px;
+    border-radius: 6px;
+    border: 1px solid #cce7d7;
+    font-size: 12px;
+}
+.filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+.filter-bar .input {
+    flex: 1 1 200px;
+    padding: 9px 14px;
+    font-size: 13px;
+    border-radius: 12px;
+}
+.filter-bar select.input {
+    flex: 0 0 auto;
+    min-width: 150px;
+}
+.filter-empty {
+    padding: 18px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+    border: 1px dashed var(--blue-line);
+    border-radius: 16px;
+}
+.filter-empty[hidden],
+[data-filter-box] [hidden] { display: none !important; }
+
+/* Custom Dropdown untuk filter & sorting */
+.cselect {
+    position: relative;
+    flex: 0 0 auto;
+    min-width: 170px;
+}
+.cselect-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 14px;
+    border: 1.5px solid var(--blue-line);
+    border-radius: 12px;
+    background: var(--white);
+    color: var(--ink);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    text-align: left;
+    transition: border-color .2s, box-shadow .2s, background .2s;
+}
+.cselect-btn:hover { border-color: var(--blue); background: #f8fbff; }
+.cselect.open .cselect-btn {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(var(--blue-rgb), .14);
+}
+.cselect-btn svg {
+    flex-shrink: 0;
+    color: var(--muted);
+    transition: transform .2s;
+}
+.cselect.open .cselect-btn svg { transform: rotate(180deg); color: var(--blue); }
+
+.cselect-menu {
+    position: absolute;
+    z-index: 40;
+    left: 0;
+    right: 0;
+    top: calc(100% + 6px);
+    padding: 6px;
+    border: 1px solid var(--blue-line);
+    border-radius: 16px;
+    background: var(--white);
+    box-shadow: 0 14px 32px rgba(4, 70, 110, .14);
+    max-height: 260px;
+    overflow-y: auto;
+}
+.cselect-menu[hidden] { display: none !important; }
+.cselect-opt {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 9px 12px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    text-align: left;
+    transition: background .15s, color .15s;
+}
+.cselect-opt:hover { background: var(--blue-soft); color: var(--blue-dark); }
+.cselect-opt.on {
+    background: #e6f3ff;
+    color: var(--blue-dark);
+    font-weight: 600;
+}
+.cselect-opt.on::after {
+    content: "\2713";
+    font-size: 12px;
+    color: var(--blue);
+}
+
+/* Responsive Mobile (HP / Tablet) */
+@media (max-width: 640px) {
+    .admin-actions { gap: 6px; }
+    .admin-badge { padding: 3px 10px; font-size: 11px; }
+    .admin-out { min-height: 32px; padding: 4px 12px; font-size: 12px; }
+    
+    .panel { padding: 16px 14px; border-radius: 18px; }
+    .pick-item span { padding: 6px 12px; font-size: 12px; }
+
+    .wcard { padding: 12px 14px; border-radius: 16px; }
+    .wcard-top { gap: 10px; }
+    
+    .admin-col { margin-bottom: 24px; }
+    .admin .section-title { font-size: 18px; }
+    
+    .live-wrap .live { padding: 12px 14px; width: 100%; }
+    .ringkas-layanan { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; width: 100%; }
+    .staf-tab { flex-wrap: wrap; overflow: visible; gap: 6px; }
+    .staf-tab a { padding: 7px 13px; font-size: 12.5px; }
+    .cselect { flex: 1 1 100%; }
+}
+
+@media (min-width: 960px) {
+    .admin-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
+        gap: 32px;
+        align-items: start;
+    }
+
+    .admin .worker-list { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+}
+
+/* judul kolom admin: keterangan di bawah judul agar tidak menyempit */
+.admin-col .section-head { flex-direction: column; align-items: flex-start; gap: 2px; }
+.admin .section-title { white-space: nowrap; }
+
+/* tab navigasi admin & pekerja */
+.staf-tab {
+    display: flex;
+    gap: 8px;
+    margin: 18px 0 20px;
+    padding-bottom: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+.staf-tab::-webkit-scrollbar { display: none; }
+.staf-tab a {
+    flex-shrink: 0;
+    padding: 9px 16px;
+    border: 1.5px solid var(--blue-line);
+    border-radius: 99px;
+    background: var(--white);
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background .25s, color .25s, border-color .25s, transform .2s;
+}
+.staf-tab a:hover { transform: translateY(1px) scale(.97); }
+.staf-tab a.on { background: var(--blue); border-color: var(--blue); color: var(--white); }
+.staf-tab a:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+/* kartu pesanan versi staf: tombol rata */
+.admin .order-actions .btn-chat { text-decoration: none; }
+.admin .orders { margin-bottom: 18px; }

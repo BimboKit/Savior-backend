@@ -1,0 +1,24 @@
+<?php /* Popup "Notifikasi": judul + tombol X */ ?>
+<?php sheet_buka('Notifikasi'); ?>
+    <?php /* Subjudul daftar (kelas .sub) */ ?>
+    <p class="sub">Status Pesanan</p>
+    <?php if (!$daftar): ?>
+        <div class="empty">Belum ada notifikasi.</div>
+    <?php endif; ?>
+    <?php /* Ulangi tiap notifikasi di $daftar (tabel notifikasi + status struk) */ ?>
+    <?php foreach ($daftar as $i => $o): ?>
+        <div class="notif reveal" style="--d:<?= $i ?>">
+            <span class="ic-wrap"><?= icon('paper', 26) ?></span>
+            <div>
+                <b><?= e($o['judul']) ?></b>
+                <small><?= e($o['pesan']) ?></small>
+                <?php /* Status struk; hijau bila sudah "Pesanan Tiba" */ ?>
+                <?php if (!empty($o['struk_status'])): ?>
+                <span class="status <?= e(status_kelas($o['struk_status'])) ?>"><?= e($o['struk_status']) ?></span>
+                <?php endif; ?>
+                <small><?= date('d-m-Y H:i', (int)$o['waktu']) ?></small>
+            </div>
+        </div>
+    <?php endforeach; ?>
+<?php /* Penutup sheet */ ?>
+<?php sheet_tutup();

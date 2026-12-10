@@ -1,0 +1,9 @@
+/* BOOKING — gaya khusus halaman ini */
+
+.soon { text-align: center; padding: 40px 12px 30px; }
+
+.soon-ic { width: 76px; height: 76px; margin: 0 auto 18px; display: grid; place-items: center; border-radius: 50%; background: var(--blue-soft); color: var(--blue); animation: float 3s ease-in-out infinite; }
+
+.soon b { display: block; font-size: 15px; margin-bottom: 4px; }
+
+.soon p { font-size: 12.5px; color: var(--muted); }

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#07A4F2">
+    <meta name="description" content="Student Savior — platform layanan bantuan sesama mahasiswa: jastip, antar jemput, dan urusan kampus.">
+    <title>Student Savior</title>
+    <link rel="icon" href="assets/logo_icon_color.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>document.documentElement.classList.add("js")</script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <a href="#home" class="logo" aria-label="Student Savior">
+            <img src="assets/logo_student-savior.svg" alt="Student Savior" width="150" height="39">
+        </a>
+
+        <!-- Menu desktop -->
+        <nav class="nav-links" aria-label="Menu utama">
+            <a href="#home">Beranda</a>
+            <a href="#services">Layanan</a>
+            <a href="#about">Tentang Kami</a>
+            <div class="dropdown" id="kontakDD">
+                <button class="dd-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="kontakMenu">Kontak <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                <div class="dd-menu" id="kontakMenu">
+                    <!-- TODO: ganti dengan nomor WhatsApp (format wa.me/62xxxxxxxxxx) & akun Instagram resmi -->
+                    <a href="https://wa.me/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4.1A8 8 0 1 1 20 11.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8.8c.3 2.6 2.6 5 5.5 5.9l1.3-1.3-1.8-1.1-.9.6c-.9-.4-1.8-1.3-2.2-2.2l.6-.9L10.4 8 9 8.8Z" fill="currentColor"/></svg>WhatsApp</a>
+                    <a href="https://instagram.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17" cy="7" r="1.2" fill="currentColor"/></svg>Instagram</a>
+                </div>
+            </div>
+        </nav>
+        <a href="php/splash/splash.php" class="btn btn-white btn-sm nav-cta">Masuk</a>
+
+        <!-- Hamburger: hanya tampil di mobile -->
+        <button class="menu-btn" id="menuBtn" aria-label="Buka menu" aria-expanded="false" aria-controls="sideMenu">
+            <span></span><span></span><span></span>
+        </button>
+    </header>
+
+    <div class="overlay" id="overlay"></div>
+
+    <!-- MENU SAMPING (mobile) -->
+    <aside class="side-menu" id="sideMenu" aria-label="Menu">
+        <div class="menu-header">
+            <span>Menu</span>
+            <button class="close-btn" id="closeBtn" aria-label="Tutup menu">&times;</button>
+        </div>
+        <div class="menu-links">
+            <a href="#home">Beranda</a>
+            <a href="#services">Layanan</a>
+            <a href="#about">Tentang Kami</a>
+            <details class="menu-details">
+                <summary>Kontak <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+                <a href="https://wa.me/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4.1A8 8 0 1 1 20 11.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8.8c.3 2.6 2.6 5 5.5 5.9l1.3-1.3-1.8-1.1-.9.6c-.9-.4-1.8-1.3-2.2-2.2l.6-.9L10.4 8 9 8.8Z" fill="currentColor"/></svg>WhatsApp</a>
+                <a href="https://instagram.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17" cy="7" r="1.2" fill="currentColor"/></svg>Instagram</a>
+            </details>
+        </div>
+        <a href="php/splash/splash.php" class="btn login-btn">Masuk</a>
+    </aside>
+
+    <main>
+
+        <!-- HERO -->
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <p class="eyebrow">Dari mahasiswa untuk mahasiswa</p>
+                <h1>Kehidupan mahasiswa jadi <span>lebih mudah.</span></h1>
+                <p class="hero-description">
+                    Student Savior adalah platform yang membantu mahasiswa mendapatkan
+                    layanan, informasi, dan dukungan dalam kehidupan kampus.
+                </p>
+            </div>
+        </section>
+
+        <!-- LAYANAN -->
+        <section class="services" id="services">
+            <div class="section-heading">
+                <p class="section-label">Layanan Kami</p>
+                <h2 class="section-title">Apa yang kami tawarkan?</h2>
+                <p class="section-description">Tiga layanan sederhana untuk membantu kehidupan perkuliahan sehari-hari.</p>
+            </div>
+
+            <div class="service-container">
+                <article class="service-card c-jastip">
+                    <div class="service-icon">
+                        <svg viewBox="0 0 46 37" aria-hidden="true"><path d="M41.8182 0H4.18182C1.88182 0 0 1.85 0 4.11111V32.8889C0 35.15 1.88182 37 4.18182 37H41.8182C44.1182 37 46 35.15 46 32.8889V4.11111C46 1.85 44.1182 0 41.8182 0ZM41.8182 32.8889H4.18182V4.11111H41.8182V32.8889ZM20.9091 18.5H39.7273V30.8333H20.9091V18.5Z" fill="currentColor"/></svg>
+                    </div>
+                    <h3>Jastip</h3>
+                    <p>Jasa titip. Mager keluar tapi pingin sesuatu? Titip ke sesama mahasiswa untuk dibelikan.</p>
+                </article>
+
+                <article class="service-card c-anjem">
+                    <div class="service-icon">
+                        <svg viewBox="0 0 44 31" aria-hidden="true"><path d="M36.8333 4.33333C36.8333 1.95 34.8833 0 32.5 0H26V4.33333H32.5V10.075L24.96 19.5H17.3333V8.66667H8.66667C3.87833 8.66667 0 12.545 0 17.3333V23.8333H4.33333C4.33333 27.43 7.23667 30.3333 10.8333 30.3333C14.43 30.3333 17.3333 27.43 17.3333 23.8333H27.04L36.8333 11.5917V4.33333ZM10.8333 26C9.64167 26 8.66667 25.025 8.66667 23.8333H13C13 25.025 12.025 26 10.8333 26Z" fill="currentColor"/>
+<path d="M6.5 2.1665H17.3333V6.49984H6.5V2.1665ZM36.8333 17.3332C33.2367 17.3332 30.3333 20.2365 30.3333 23.8332C30.3333 27.4298 33.2367 30.3332 36.8333 30.3332C40.43 30.3332 43.3333 27.4298 43.3333 23.8332C43.3333 20.2365 40.43 17.3332 36.8333 17.3332ZM36.8333 25.9998C35.6417 25.9998 34.6667 25.0248 34.6667 23.8332C34.6667 22.6415 35.6417 21.6665 36.8333 21.6665C38.025 21.6665 39 22.6415 39 23.8332C39 25.0248 38.025 25.9998 36.8333 25.9998Z" fill="currentColor"/></svg>
+                    </div>
+                    <h3>Anjem</h3>
+                    <p>Antar jemput. Butuh diantar atau dijemput ke kampus? Minta bantuan sesama mahasiswa.</p>
+                </article>
+
+                <article class="service-card c-urusan">
+                    <div class="service-icon">
+                        <svg viewBox="0 0 28 36" aria-hidden="true"><path d="M3.5 0C1.575 0 0.0175004 1.62 0.0175004 3.6L0 32.4C0 34.38 1.5575 36 3.4825 36H24.5C26.425 36 28 34.38 28 32.4V10.8L17.5 0H3.5ZM15.75 12.6V2.7L25.375 12.6H15.75Z" fill="currentColor"/></svg>
+                    </div>
+                    <h3>Urusan Kampus</h3>
+                    <p>Administrasi, SIBAK, dan berkas. Titip urus keperluan kampus tanpa harus bolak-balik.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- TENTANG -->
+        <section class="about" id="about">
+            <div class="about-content">
+                <p class="section-label">Tentang Kami</p>
+                <h2>Dibuat oleh mahasiswa, untuk mahasiswa.</h2>
+                <p>
+                    Student Savior dibuat berdasarkan pemahaman terhadap kebutuhan mahasiswa.
+                    Kami ingin menghadirkan solusi yang sederhana, mudah digunakan, dan benar-benar
+                    membantu kehidupan mahasiswa sehari-hari.
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Dari Mahasiswa untuk Mahasiswa</p>
+        <small>&copy; 2026 Student Savior. Hak Cipta Dilindungi.</small>
+    </footer>
+
+    <!-- Peringatan bila halaman PHP tidak bisa dibuka (server PHP belum jalan) -->
+    <div class="notice" id="notice" role="alert" hidden>
+        <b>Halaman masuk belum bisa dibuka</b>
+        <p>Aplikasi memerlukan server PHP. Jalankan lewat XAMPP atau Laragon (lihat README),
+           lalu buka <code>http://localhost/student-savior/</code> di browser.</p>
+        <button type="button" id="noticeClose">Mengerti</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

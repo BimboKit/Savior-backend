@@ -1,0 +1,49 @@
+{
+  "nodes": [
+    {
+      "id": "savior_assets_handshake_icon_svg",
+      "label": "handshake_icon.svg",
+      "file_type": "image",
+      "source_file": "C:\\laragon\\www\\Savior\\savior\\assets\\handshake_icon.svg",
+      "source_location": "L1-L3",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "metadata": {
+        "width": 73,
+        "height": 73,
+        "viewBox": "0 0 73 73",
+        "format": "svg",
+        "fill": "black"
+      }
+    },
+    {
+      "id": "savior_assets_handshake_icon_handshake",
+      "label": "Handshake Icon",
+      "file_type": "concept",
+      "source_file": "C:\\laragon\\www\\Savior\\savior\\assets\\handshake_icon.svg",
+      "source_location": "L2",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "metadata": {
+        "description": "Monochrome black SVG vector icon depicting a handshake"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source": "savior_assets_handshake_icon_svg",
+      "target": "savior_assets_handshake_icon_handshake",
+      "relation": "depicts",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "C:\\laragon\\www\\Savior\\savior\\assets\\handshake_icon.svg",
+      "source_location": "L1-L3"
+    }
+  ],
+  "hyperedges": [],
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "coverage": {
+    "C:\\laragon\\www\\Savior\\savior\\assets\\handshake_icon.svg": 3
+  }
+}

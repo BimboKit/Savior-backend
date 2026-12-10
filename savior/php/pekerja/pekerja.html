@@ -1,0 +1,246 @@
+<?php include __DIR__ . '/../shared/head.php'; ?>
+<body>
+<div class="app home pekerja" data-poll-url="pekerja.php?ajax=poll" data-poll-sig="<?= e($pollSig) ?>" data-poll-target=".pekerja-grid">
+
+    <?php if ($toast): ?>
+        <div class="toast" role="status" aria-live="polite">
+            <span class="toast-ic"><?= icon('check', 18) ?></span>
+            <span class="toast-msg"><?= e($toast) ?></span>
+        </div>
+    <?php endif; ?>
+
+    <header class="home-head">
+        <a class="brand" href="pekerja.php" aria-label="Student Savior"><?= logo_horizontal(124) ?></a>
+        <div class="head-actions admin-actions">
+            <span class="admin-badge" title="<?= e($namaPekerja) ?> &middot; Savior">
+                <?= e($namaPekerja) ?> &middot; Savior
+            </span>
+            <form method="POST" action="../logout.php" class="logout-form"><?= csrf_field() ?><button class="btn btn-ghost-w admin-out" type="submit">Keluar</button></form>
+        </div>
+    </header>
+
+    <main class="home-body">
+
+        <!-- Banner Pekerja -->
+        <section class="banner reveal" style="--d:0">
+            <div class="banner-text">
+                <span class="banner-tag">Portal Savior / Mahasiswa Pekerja</span>
+                <h2>Halo, <?= e($namaPekerja) ?>!</h2>
+                <p>Terima pesanan, chat pelanggan, dan sepakati harga langsung di chat.</p>
+            </div>
+            <img class="banner-logo" src="../../assets/logo_icon.svg" alt="">
+        </section>
+
+        <!-- Pengaturan Ketersediaan Layanan Pekerja -->
+        <section class="panel reveal" style="--d:1;margin-bottom:24px">
+            <div class="section-head" style="margin-bottom:12px">
+                <h3 class="section-title">Pilih Kategori Layanan</h3>
+                <p>Sesuaikan dengan kebutuhan dan perhatikan dengan kesiapan anda untuk bekerja..</p>
+            </div>
+            <form method="POST" action="pekerja.php" class="layanan-form" data-ajax="pekerja">
+                <?= csrf_field() ?>
+                <input type="hidden" name="aksi" value="ubahlayanan">
+                <div class="layanan-checkboxes">
+                    <?php foreach ($semuaLayanan as $kid => $knama): ?>
+                        <label class="layanan-chip <?= in_array($kid, $pekerjaKunciLayanan, true) ? 'active' : '' ?>">
+                            <input type="checkbox" name="layanan[]" value="<?= e($kid) ?>" <?= in_array($kid, $pekerjaKunciLayanan, true) ? 'checked' : '' ?>>
+                            <span><?= e($knama) ?></span>
+                        </label>
+                    <?php endforeach; ?>
+                </div>
+                <div class="layanan-action" style="margin-top:12px">
+                    <button class="btn btn-primary" type="submit">Perbarui Layanan Saya</button>
+                    
+                </div>
+            </form>
+        </section>
+
+        <div class="pekerja-grid">
+
+            <!-- Kolom 1: Tugas Aktif Saat Ini -->
+            <section class="pekerja-col">
+                <div class="section-head reveal" style="--d:2">
+                    <h2 class="section-title">Tugas Aktif Anda</h2>
+                    <p><?= count($tugasAktif) ?> pesanan sedang dalam penanganan</p>
+                </div>
+
+                <?php if (!$tugasAktif): ?>
+                    <div class="empty reveal" style="--d:3">
+                        <?= icon('check', 36) ?><br>
+                        <b>Tidak ada tugas aktif</b>
+                        <p style="margin-top:6px;font-size:13px;color:var(--muted)">Anda dapat mengambil pesanan yang tersedia pada daftar di sebelah.</p>
+                    </div>
+                <?php else: ?>
+                    <div class="orders">
+                        <?php foreach ($tugasAktif as $o): ?>
+                            <article class="order-card active-card reveal" style="--d:3">
+                                <div class="order-top">
+                                    <div class="order-head-info">
+                                        <span class="badge b-<?= e(strtolower(str_replace(' ', '', $o['status']))) ?>"><?= e($o['status']) ?></span>
+                                        <span class="badge b-kategori"><?= e($o['jenis']) ?></span>
+                                    </div>
+                                    <span class="order-inv">#<?= e($o['invoice']) ?></span>
+                                </div>
+
+                                <h3 class="order-title"><?= e($o['barang']) ?></h3>
+
+                                <div class="order-detail-list">
+                                    <div class="row"><span>Pemesan</span><b><?= e($o['nama']) ?><small class="akun-pemesan"><?= e($o['akun']) ?></small></b></div>
+                                    <div class="row"><span>Catatan/Rute</span><span><?= e($o['catatan']) ?></span></div>
+                                    <?php if (!empty($o['link'])): ?>
+                                    <div class="row"><span>Link Lokasi</span><a href="<?= e($o['link']) ?>" target="_blank" rel="noopener" class="link-maps">Buka Peta / Lokasi &nearr;</a></div>
+                                    <?php endif; ?>
+                                </div>
+
+                                <!-- Aksi Tugas -->
+                                <div class="order-actions">
+                                    <!-- Tombol Chat Pesanan -->
+                                    <a class="btn-chat" href="pekerja.php?p=chat&amp;id=<?= (int)$o['id'] ?>">
+                                        <?= icon('chat', 18) ?> Buka Chat Pemesan
+                                    </a>
+
+                                    <!-- Tombol Ubah Status Pengerjaan -->
+                                    <?php if ($o['status_db'] === 'ACCEPTED'): ?>
+                                    <form method="POST" action="pekerja.php" data-ajax="pekerja">
+                                        <?= csrf_field() ?>
+                                        <input type="hidden" name="aksi" value="status">
+                                        <input type="hidden" name="id" value="<?= (int)$o['id'] ?>">
+                                        <input type="hidden" name="status" value="ON_PROGRESS">
+                                        <button class="btn btn-primary btn-block" type="submit">Mulai Diproses</button>
+                                    </form>
+                                    <?php elseif ($o['status_db'] === 'ON_PROGRESS'): ?>
+                                    <form method="POST" action="pekerja.php" data-ajax="pekerja">
+                                        <?= csrf_field() ?>
+                                        <input type="hidden" name="aksi" value="status">
+                                        <input type="hidden" name="id" value="<?= (int)$o['id'] ?>">
+                                        <input type="hidden" name="status" value="COMPLETED">
+                                        <button class="btn btn-success btn-block" type="submit">Tandai Selesai</button>
+                                    </form>
+                                    <?php endif; ?>
+
+                                    <!-- Tombol Lepas Task -->
+                                    <details class="lepas-details">
+                                        <summary>Lepas Tugas Ini</summary>
+                                        <form method="POST" action="pekerja.php" class="lepas-form" data-ajax="pekerja"
+                                              data-konfirmasi="Lepas pesanan ini?"
+                                              data-detail="Pesanan akan dikembalikan ke antrean agar bisa diambil pekerja lain."
+                                              data-ya="Ya, lepas">
+                                            <?= csrf_field() ?>
+                                            <input type="hidden" name="aksi" value="lepas">
+                                            <input type="hidden" name="id" value="<?= (int)$o['id'] ?>">
+                                            <input type="text" name="alasan" class="input input-sm" placeholder="Alasan melepas tugas (wajib)..." required maxlength="250">
+                                            <button class="btn btn-danger btn-sm" type="submit">Konfirmasi Lepas</button>
+                                        </form>
+                                    </details>
+                                </div>
+                            </article>
+                        <?php endforeach; ?>
+                    </div>
+                <?php endif; ?>
+            </section>
+
+            <!-- Kolom 2: Pesanan Tersedia (Self-Assign) -->
+            <section class="pekerja-col">
+                <div class="section-head reveal" style="--d:2">
+                    <h2 class="section-title">Pesanan Tersedia</h2>
+                    <p><?= count($pesananTersedia) ?> pesanan menunggu pekerja sesuai layanan Anda</p>
+                </div>
+
+                <?php if (!$pekerjaKunciLayanan): ?>
+                    <div class="empty reveal" style="--d:3">
+                        <?= icon('alert', 36) ?><br>
+                        <b>Layanan Anda Kosong</b>
+                        <p style="margin-top:6px;font-size:13px;color:var(--muted)">Centang minimal satu layanan di atas agar pesanan tersedia dapat tampil di sini.</p>
+                    </div>
+                <?php elseif (!$pesananTersedia): ?>
+                    <div class="empty reveal" style="--d:3">
+                        <?= icon('cart', 36) ?><br>
+                        <b>Belum Ada Pesanan Menunggu</b>
+                        <p style="margin-top:6px;font-size:13px;color:var(--muted)">Semua pesanan saat ini sudah tertangani atau belum ada pesanan baru.</p>
+                    </div>
+                <?php else: ?>
+                    <div class="orders">
+                        <?php foreach ($pesananTersedia as $o): ?>
+                            <article class="order-card reveal" style="--d:3">
+                                <div class="order-top">
+                                    <div class="order-head-info">
+                                        <span class="badge b-pending"><?= e($o['status']) ?></span>
+                                        <span class="badge b-kategori"><?= e($o['jenis']) ?></span>
+                                    </div>
+                                    <span class="order-inv">#<?= e($o['invoice']) ?></span>
+                                </div>
+
+                                <h3 class="order-title"><?= e($o['barang']) ?></h3>
+
+                                <div class="order-detail-list">
+                                    <div class="row"><span>Pemesan</span><b><?= e($o['nama']) ?></b></div>
+                                    <div class="row"><span>Catatan/Rute</span><span><?= e($o['catatan']) ?></span></div>
+                                    <?php if (!empty($o['link'])): ?>
+                                    <div class="row"><span>Link Lokasi</span><a href="<?= e($o['link']) ?>" target="_blank" rel="noopener" class="link-maps">Buka Peta / Lokasi &nearr;</a></div>
+                                    <?php endif; ?>
+                                </div>
+
+                                <div class="order-actions">
+                                    <?php if ($sedangSibuk): ?>
+                                        <button class="btn btn-disabled btn-block" type="button" disabled title="Selesaikan tugas aktif Anda terlebih dahulu">
+                                            Selesaikan Tugas Aktif Dulu
+                                        </button>
+                                    <?php else: ?>
+                                        <form method="POST" action="pekerja.php" data-ajax="pekerja"
+                                              data-konfirmasi="Ambil pesanan ini sekarang?"
+                                              data-detail="Anda akan langsung bertanggung jawab atas pesanan ini."
+                                              data-ya="Ya, ambil">
+                                            <?= csrf_field() ?>
+                                            <input type="hidden" name="aksi" value="ambil">
+                                            <input type="hidden" name="id" value="<?= (int)$o['id'] ?>">
+                                            <button class="btn btn-primary btn-block" type="submit">Ambil Pesanan Ini</button>
+                                        </form>
+                                    <?php endif; ?>
+                                </div>
+                            </article>
+                        <?php endforeach; ?>
+                    </div>
+                <?php endif; ?>
+            </section>
+        </div>
+
+        <!-- Bagian Riwayat Tugas Selesai -->
+        <?php if ($tugasSelesai): ?>
+        <section class="panel reveal" style="--d:4;margin-top:32px">
+            <div class="section-head" style="margin-bottom:16px">
+                <h3 class="section-title">Riwayat Tugas Selesai</h3>
+                <p><?= count($tugasSelesai) ?> tugas telah berhasil Anda selesaikan</p>
+            </div>
+            <div class="orders-history-grid">
+                <?php foreach ($tugasSelesai as $o): ?>
+                    <div class="history-item">
+                        <div class="history-head">
+                            <b><?= e($o['barang']) ?></b>
+                            <span class="badge b-selesai">Selesai</span>
+                        </div>
+                        <small>Pemesan: <?= e($o['nama']) ?></small>
+                        <div class="history-foot">
+                            <span><?= date('d M Y, H:i', $o['waktu']) ?></span>
+                            <span>
+                                <?php if ($o['rating']): ?>
+                                    &#9733; <?= (int)$o['rating'] ?> / 5
+                                <?php else: ?>
+                                    <i class="muted">Belum dinilai</i>
+                                <?php endif; ?>
+                            </span>
+                        </div>
+                    </div>
+                <?php endforeach; ?>
+            </div>
+        </section>
+        <?php endif; ?>
+
+    </main>
+</div>
+<script src="../shared/js/app.js?v=5"></script>
+<?php /* Popup chat pesanan (sama dengan pelanggan, latar blur) */ ?>
+<?php if ($p === 'chat' && $chatOrder): include __DIR__ . '/../popup/chat/chatstaf.php'; ?>
+<?php endif; ?>
+</body>
+</html>
+

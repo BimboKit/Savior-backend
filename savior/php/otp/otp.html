@@ -1,0 +1,66 @@
+<?php /* PENJAGA: blok script di bawah hanya aktif jika file .html ini dibuka langsung di browser tanpa PHP. Jika PHP berjalan, blok ini dilewati dan tidak dikirim ke browser. */ if (false): ?>
+<script>
+    alert('Halaman ini harus dibuka lewat server PHP (XAMPP / Laragon), bukan langsung dari file.');
+    document.write('<div style="position:fixed;inset:0;z-index:99999;background:#fff;padding:24px;font:16px Arial,sans-serif">Buka lewat server PHP, contoh: <b>http://localhost/student-savior/</b></div>');
+</script>
+<?php endif; ?>
+<?php /* Kerangka <head> bersama (judul, CSS, meta) dari shared/head.php */ ?>
+<?php include __DIR__ . '/../shared/head.php'; ?>
+<body>
+<main class="app auth">
+    <section class="auth-card">
+        <?php auth_kepala('Verifikasi Akun', 'Kode OTP dikirim ke <strong>' . e($data['email']) . '</strong>'); ?>
+        <?php /* alert_db(): peringatan bila koneksi database bermasalah */ ?>
+        <?php alert_db(); ?>
+
+        <?php /* Pesan info (mis. kode sudah dikirim ulang), muncul bila $info terisi */ ?>
+        <?php if ($info): ?>
+            <div class="alert ok"><?= icon('check', 18) ?><?= e($info) ?></div>
+        <?php endif; ?>
+
+        <?php /* Form OTP: dikirim ke halaman ini sendiri (otp.php) lewat POST */ ?>
+        <form class="stack" method="POST" action="" novalidate>
+            <?= csrf_field() ?>
+            <p class="center small reveal otp-label" style="--d:2">Enter Verification Code</p>
+
+            <?php /* Deretan 8 kotak digit OTP (perulangan for); perpindahan kotak diatur shared/js/app.js */ ?>
+            <div class="otp reveal <?= $error ? 'invalid' : '' ?>" style="--d:3">
+                <?php for ($i = 1; $i <= 8; $i++): ?>
+                    <input
+                        type="text"
+                        name="d<?= $i ?>"
+                        inputmode="numeric"
+                        maxlength="1"
+                        autocomplete="one-time-code"
+                        aria-label="Digit <?= $i ?>"
+                        required>
+                <?php endfor; ?>
+            </div>
+
+            <?php /* Tautan kirim ulang kode OTP */ ?>
+            <p class="center small reveal" style="--d:4">Belum mendapatkan kode OTP? <a
+                    class="link"
+                    href="otp.php?ulang=1">Kirim Ulang</a></p>
+
+            <?php /* Pesan galat (kode salah), muncul bila $error terisi */ ?>
+            <?php if ($error): ?>
+                <p class="msg err otp-error"><?= icon('alert', 15) ?><span><?= e($error) ?></span></p>
+            <?php endif; ?>
+            <?php if ($hangus): ?>
+                <p class="center small"><a class="link" href="otp.php?ulang=1">Minta kode baru</a></p>
+            <?php endif; ?>
+
+            <?php /* Tombol kirim kode OTP */ ?>
+            <button
+                class="btn btn-primary reveal otp-submit"
+                style="--d:5"
+                type="submit">Kirim</button>
+        </form>
+        <p class="center small back-link"><a class="link" href="<?= $kembali ?>">Kembali</a></p>
+    </section>
+    <p class="foot">&copy; 2026 Student Savior</p>
+</main>
+<?php /* JavaScript bersama: animasi, perpindahan kotak OTP, dsb. */ ?>
+<script src="../shared/js/app.js?v=5"></script>
+</body>
+</html>

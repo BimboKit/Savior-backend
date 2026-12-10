@@ -1,0 +1,224 @@
+<?php /* PENJAGA: blok script di bawah hanya aktif jika file .html ini dibuka langsung di browser tanpa PHP. Jika PHP berjalan, blok ini dilewati dan tidak dikirim ke browser. */ if (false): ?>
+<script>
+    alert('Halaman ini harus dibuka lewat server PHP (XAMPP / Laragon), bukan langsung dari file.');
+    document.write('<div style="position:fixed;inset:0;z-index:99999;background:#fff;padding:24px;font:16px Arial,sans-serif">Buka lewat server PHP, contoh: <b>http://localhost/student-savior/</b></div>');
+</script>
+<?php endif; ?>
+<?php /* Kerangka <head> bersama (judul, CSS, meta) dari shared/head.php */ ?>
+<?php include __DIR__ . '/../shared/head.php'; ?>
+<body>
+<?php /* Kotak centang tersembunyi: penyimpan status buka/tutup menu (diatur CSS, label menu-btn) */ ?>
+<input class="sr" type="checkbox" id="menu-toggle" aria-label="Buka menu">
+
+<div class="app home" data-poll-url="dashboard.php?ajax=poll" data-poll-sig="<?= e($pollSig) ?>" data-poll-target=".orders-wrap">
+    <?php /* ===== Header: logo, menu navigasi, tombol notifikasi dan tombol menu (mobile) ===== */ ?>
+    <header class="home-head">
+        <?php /* Logo horizontal dari fungsi logo_horizontal(); klik kembali ke dashboard */ ?>
+        <a class="brand" href="dashboard.php" aria-label="Student Savior"><?= logo_horizontal(124) ?></a>
+
+        <?php /* Menu utama (desktop): halaman dibuka sebagai popup lewat parameter ?p= */ ?>
+        <nav class="head-nav" aria-label="Menu utama">
+            <a href="dashboard.php?p=riwayat">Riwayat</a>
+            <a href="dashboard.php?p=bantuan">Pusat Bantuan</a>
+            <a href="dashboard.php?p=profil">Profil</a>
+        </nav>
+
+        <div class="head-actions">
+            <?php /* Tombol lonceng; titik merah muncul selama notifikasi belum dibaca ($notifBaru = jumlah notifikasi belum dibaca) */ ?>
+            <a
+                class="icon-btn"
+                href="dashboard.php?p=notifikasi"
+                data-notif-btn
+                aria-label="Notifikasi"><?= icon('bell') ?><?php if ($notifBaru > 0): ?><i class="badge-dot"></i><?php endif; ?></a>
+            <?php /* Tombol menu (mobile): mengubah kotak centang #menu-toggle untuk membuka menu */ ?>
+            <label
+                class="icon-btn menu-btn"
+                for="menu-toggle"
+                aria-label="Menu"
+                role="button"
+                tabindex="0"><?= icon('menu') ?></label>
+        </div>
+    </header>
+
+    <main class="home-body">
+        <?php /* alert_db(): peringatan bila koneksi database bermasalah */ ?>
+        <?php alert_db(); ?>
+        <?php /* Banner sambutan: nama pengguna dari variabel $nama */ ?>
+        <section class="banner reveal" style="--d:0">
+            <div class="banner-text">
+                <span class="banner-tag">Selamat datang</span>
+                <h2>Halo, <?= e($nama) ?>!</h2>
+                <p>Ada yang bisa kami bantu hari ini?</p>
+            </div>
+            <img
+                class="banner-logo"
+                src="../../assets/logo_icon.svg"
+                alt="">
+        </section>
+
+        <?php /* Kartu "Layanan Sedang Aktif": jumlah pekerja aktif dari database; panah di kanan membuka daftar pekerja ke bawah */ ?>
+        <?php $nAktif = count($pekerjaAktif); ?>
+        <div class="live-wrap reveal" style="--d:1">
+            <button
+                class="live"
+                type="button"
+                data-buka="live-list"
+                aria-expanded="false"
+                aria-controls="live-list">
+                <?= icon('users', 22) ?>
+                <b><i class="live-dot" aria-hidden="true"></i>Layanan Sedang Aktif</b>
+                <span><?= $nAktif > 0 ? $nAktif . ' Mahasiswa Tersedia' : 'Belum ada mahasiswa tersedia' ?></span>
+                <span class="ringkas-layanan" aria-label="Pekerja aktif per layanan">
+                    <?php foreach ($ringkasan['per_layanan'] as $r): ?>
+                        <i class="chip c-<?= e($r['kunci']) ?>"><?= e($r['nama']) ?>: <?= (int)$r['jumlah'] ?></i>
+                    <?php endforeach; ?>
+                </span>
+                <svg class="live-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+
+            <?php /* Daftar pekerja aktif (tersembunyi sampai panah ditekan): nama, jenis kelamin, layanan */ ?>
+            <div class="live-list" id="live-list" hidden>
+                <?php if (!$pekerjaAktif): ?>
+                    <p class="live-empty">Belum ada mahasiswa yang aktif saat ini.</p>
+                <?php endif; ?>
+                <?php foreach ($pekerjaAktif as $w): ?>
+                    <div class="worker">
+                        <span class="worker-av" aria-hidden="true"><?= e(mb_strtoupper(mb_substr($w['nama'], 0, 1))) ?></span>
+                        <div class="worker-info">
+                            <b><?= e($w['nama']) ?></b>
+                            <small><?= e($w['jenis_kelamin']) ?><?php if ($w['rating_jumlah'] > 0): ?> &middot; &#9733; <?= number_format($w['rating_rata'], 1, ',', '.') ?> (<?= (int)$w['rating_jumlah'] ?>)<?php endif; ?></small>
+                            <span class="chips">
+                                <?php foreach ($w['layanan'] as $kid => $knama): ?>
+                                    <i class="chip c-<?= e($kid) ?>"><?= e($knama) ?></i>
+                                <?php endforeach; ?>
+                            </span>
+                        </div>
+                    </div>
+                <?php endforeach; ?>
+            </div>
+        </div>
+
+        <?php /* Judul bagian layanan */ ?>
+        <div class="section-head reveal" style="--d:1">
+            <h2 class="section-title">Layanan Kami</h2>
+            <p>Pilih layanan sesuai kebutuhanmu</p>
+        </div>
+
+        <?php /* Tiga kartu layanan: Jastip, Antar Jemput, Administrasi (ikon dari icon()) */ ?>
+        <nav class="services reveal" style="--d:2" aria-label="Layanan">
+            <?php /* Kartu Jastip: membuka popup jastip */ ?>
+            <a class="svc t-jastip" href="dashboard.php?p=jastip">
+                <span class="svc-ic"><?= icon('bag', 32) ?></span>
+                <span class="svc-text"><b>Jastip</b></span>
+            </a>
+            <?php /* Kartu Antar Jemput: membuka popup anjem */ ?>
+            <a class="svc t-anjem" href="dashboard.php?p=anjem">
+                <span class="svc-ic"><?= icon('bike', 32) ?></span>
+                <span class="svc-text"><b>Antar Jemput</b></span>
+            </a>
+            <?php /* Kartu Administrasi: membuka popup urusan kampus */ ?>
+            <a class="svc t-urusan" href="dashboard.php?p=urusan">
+                <span class="svc-ic"><?= icon('doc', 32) ?></span>
+                <span class="svc-text"><b>Urusan Kampus</b></span>
+            </a>
+        </nav>
+
+        <div class="orders-wrap">
+        <?php /* Judul bagian pesanan hari ini; jumlahnya dari count($hariIni) */ ?>
+        <div class="section-head reveal" style="--d:3">
+            <h2 class="section-title">Pesanan Anda Hari Ini</h2>
+            <p><?= count($hariIni) ?> pesanan</p>
+        </div>
+
+        <?php /* Tampilan kosong bila belum ada pesanan hari ini ($hariIni kosong) */ ?>
+        <?php if (!$hariIni): ?>
+            <div class="empty reveal" style="--d:4"><?= icon('cart', 30) ?><br>Belum ada pesanan hari ini. Pilih layanan di atas untuk mulai.</div>
+        <?php endif; ?>
+
+        <?php /* Daftar kartu pesanan hari ini */ ?>
+        <div class="orders">
+        <?php /* $tema: pencocokan jenis jasa ke warna kartu; $n: nomor urut animasi (--d) */ ?>
+        <?php
+        $tema = ['Antar Pesanan' => 'jastip', 'Antar Jemput' => 'anjem', 'Urusan Kampus' => 'urusan'];
+        $n = 4;
+        ?>
+        <?php /* Perulangan: satu kartu untuk setiap pesanan di $hariIni */ ?>
+        <?php foreach ($hariIni as $o): ?>
+            <article class="order-card reveal" style="--d:<?= $n++ ?>">
+                <?php /* Kepala kartu: jenis jasa dan waktu pesanan */ ?>
+                <div class="order-head t-<?= e($tema[$o['jenis']] ?? 'urusan') ?>"><b>Jenis Jasa : <?= e($o['jenis']) ?></b><small><?= e(tanggal_id($o['waktu'])) ?></small></div>
+                <?php /* Rincian pesanan: nama, invoice, catatan, barang, status */ ?>
+                <div class="order-rows">
+                    <div class="row"><span>Atas Nama</span><b><?= e($o['nama']) ?></b></div>
+                    <div class="row"><span>Catatan</span><b><?= e($o['catatan']) ?></b></div>
+                    <div class="row"><span>Pesanan</span><b><?= e($o['barang']) ?></b></div>
+                    <?php /* Link lokasi dari pemesan (bila ada) */ ?>
+                    <?php if ($o['link'] !== ''): ?>
+                    <div class="row"><span>Link Lokasi</span><b><a class="link" href="<?= e($o['link']) ?>" target="_blank" rel="noopener noreferrer">Buka lokasi</a></b></div>
+                    <?php endif; ?>
+                    <?php /* Status: hijau bila diterima/tiba, merah bila dibatalkan */ ?>
+                    <div class="row"><span>Status</span><b
+                        class="status <?= e(status_kelas($o['status'])) ?>"
+                        ><?= icon($o['status'] === STATUS_BATAL ? 'close' : 'check', 16) ?><?= e($o['status']) ?></b></div>
+                </div>
+                <?php /* Aksi pesanan: chat dengan pekerja (aktif setelah pesanan diterima pekerja) + batal (hanya saat masih menunggu konfirmasi) + rating */ ?>
+                <?php if ($o['status'] !== STATUS_BATAL): ?>
+                <div class="order-actions">
+                    <?php $chatSvg = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.6A8 8 0 1 1 21 12z"/></svg>'; ?>
+                    <?php if ($o['status'] === STATUS_MENUNGGU): ?>
+                        <?php /* Belum dikonfirmasi pekerja: tombol chat tampil abu-abu & belum bisa diklik */ ?>
+                        <span class="btn btn-primary btn-chat is-disabled" role="button" aria-disabled="true"
+                              title="Chat aktif setelah pesananmu diterima pekerja"><?= $chatSvg ?> Chat Pekerja</span>
+                    <?php else: ?>
+                        <a class="btn btn-primary btn-chat" href="dashboard.php?p=chat&amp;id=<?= (int)$o['id'] ?>"><?= $chatSvg ?> Chat Pekerja</a>
+                    <?php endif; ?>
+
+                    <?php /* Tombol batal: hanya tampil selama pesanan masih menunggu konfirmasi pekerja */ ?>
+                    <?php if ($o['status'] === STATUS_MENUNGGU): ?>
+                    <form
+                        class="order-cancel"
+                        method="POST"
+                        action="dashboard.php"
+                        data-ajax="dashboard"
+                        data-konfirmasi="Batalkan pesanan ini ?"
+                        data-detail="Pesanan yang sudah dibatalkan tidak bisa dikembalikan."
+                        data-ya="Ya, batalkan">
+                        <?= csrf_field() ?>
+                        <input type="hidden" name="aksi" value="batal">
+                        <input type="hidden" name="id" value="<?= (int)$o['id'] ?>">
+                        <button class="btn btn-danger-o" type="submit">Batalkan</button>
+                    </form>
+                    <?php endif; ?>
+
+                    <?php /* Pesanan selesai & punya pekerja: beri rating (popup rating) atau lihat nilai yang sudah diberikan */ ?>
+                    <?php if ($o['status_db'] === 'COMPLETED' && !empty($o['pekerja_id'])): ?>
+                        <a class="btn btn-outline btn-chat" href="dashboard.php?p=rating&amp;id=<?= (int)$o['id'] ?>"><?= $o['rating'] !== null ? '&#9733; ' . (int)$o['rating'] . '/5 &middot; Lihat Rating' : '&#9733; Beri Rating' ?></a>
+                    <?php endif; ?>
+                </div>
+                <?php if ($o['status'] === STATUS_MENUNGGU): ?>
+                    <p class="order-hint">Chat aktif setelah pesanan diterima pekerja.</p>
+                <?php endif; ?>
+                <?php endif; ?>
+            </article>
+        <?php endforeach; ?>
+        </div>
+        </div>
+    </main>
+
+    <?php /* Menu hamburger (mobile) dari popup/humberger/humberger.php */ ?>
+    <?php include __DIR__ . '/../popup/humberger/humberger.php'; ?>
+</div>
+
+<?php /* Popup layanan/halaman sesuai parameter ?p= (daftar $popup), dimuat dari folder popup */ ?>
+<?php if (isset($popup[$p])) include
+    __DIR__ . '/../popup/' . $popup[$p] . '/' . $popup[$p] . '.php'; ?>
+
+<?php /* Notifikasi singkat (toast), muncul bila $toast terisi */ ?>
+<?php if ($toast): ?>
+    <div class="toast" role="status"><?= e($toast) ?></div>
+<?php endif; ?>
+
+<?php /* JavaScript bersama: animasi, menu, dsb. */ ?>
+<script src="../shared/js/app.js?v=5"></script>
+</body>
+</html>

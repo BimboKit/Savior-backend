@@ -1,0 +1,19 @@
+<?php /* PENJAGA: blok script di bawah hanya aktif jika file .html ini dibuka langsung di browser tanpa PHP. Jika PHP berjalan, blok ini dilewati dan tidak dikirim ke browser. */ if (false): ?>
+<script>
+    alert('Halaman ini harus dibuka lewat server PHP (XAMPP / Laragon), bukan langsung dari file.');
+    document.write('<div style="position:fixed;inset:0;z-index:99999;background:#fff;padding:24px;font:16px Arial,sans-serif">Buka lewat server PHP, contoh: <b>http://localhost/student-savior/</b></div>');
+</script>
+<?php endif; ?>
+<?php /* Kerangka <head> bersama (judul, CSS, meta) dari shared/head.php */ ?>
+<?php include __DIR__ . '/../shared/head.php'; ?>
+<body>
+<?php /* Halaman pembuka (splash): tampil singkat sebelum pindah ke halaman berikutnya */ ?>
+<main class="app splash">
+    <?php /* Hanya ikon logo (putih) */ ?>
+    <div class="splash-logo"><img src="../../assets/logo_icon.svg" alt="Student Savior"></div>
+    <?php /* Garis pemuatan (loading bar), animasinya diatur CSS splash */ ?>
+    <div class="splash-bar" aria-hidden="true"><i></i></div>
+    <p class="splash-foot">&copy; 2026 Student Savior</p>
+</main>
+</body>
+</html>
